@@ -1132,11 +1132,11 @@
 							"secondary_cta_label": "See our work",
 							"secondary_cta_url": "/projects",
 							"image": {
-								"$media": {
-									"url": "https://images.unsplash.com/photo-1635424709961-f3a150459ad4?w=2400&h=1500&fit=crop&q=80&fm=jpg",
-									"alt": "Two roofers in safety harnesses nailing down dark asphalt shingles",
-									"filename": "slate-copper-hero.jpg"
-								}
+								"provider": "external",
+								"id": "01M97J5ECG0CE6ERJ99HR6Z546",
+								"src": "https://images.unsplash.com/photo-1635424709961-f3a150459ad4?w=2400&h=1500&fit=crop&q=80&fm=jpg",
+								"alt": "Two roofers in safety harnesses nailing down dark asphalt shingles",
+								"filename": "slate-copper-hero.jpg"
 							},
 							"badges": "GAF Master Elite contractor\n10-year workmanship warranty\nLicensed & insured in NC and SC",
 							"show_phone": true,
@@ -1230,11 +1230,11 @@
 							"cta_label": "How a job works",
 							"cta_url": "/about#process",
 							"image": {
-								"$media": {
-									"url": "https://images.unsplash.com/photo-1716175005414-cc86be72ed82?w=1200&h=1500&fit=crop&q=80&fm=jpg",
-									"alt": "Colonial house with a new dark shingle roof, dormers and a brick chimney",
-									"filename": "slate-copper-colonial.jpg"
-								}
+								"provider": "external",
+								"id": "01M97J5ECGJGKJZXE8K9VNP2G2",
+								"src": "https://images.unsplash.com/photo-1716175005414-cc86be72ed82?w=1200&h=1500&fit=crop&q=80&fm=jpg",
+								"alt": "Colonial house with a new dark shingle roof, dormers and a brick chimney",
+								"filename": "slate-copper-colonial.jpg"
 							},
 							"image_note": "Myers Park · full replacement, 2026"
 						},
@@ -1290,11 +1290,11 @@
 							"body": "If you're within about 40 minutes of uptown, we can usually be on your roof this week.",
 							"areas": "Charlotte\nMatthews\nMint Hill\nHuntersville\nCornelius\nDavidson\nConcord\nMooresville\nGastonia\nFort Mill, SC\nRock Hill, SC\nIndian Land, SC",
 							"image": {
-								"$media": {
-									"url": "https://images.unsplash.com/photo-1506092309076-af15fb0051e3?w=1400&h=1050&fit=crop&q=80&fm=jpg",
-									"alt": "Aerial view of a neighborhood of houses with brown roofs",
-									"filename": "slate-copper-aerial.jpg"
-								}
+								"provider": "external",
+								"id": "01M97J5ECGFEYYQD3DKCF1PBXS",
+								"src": "https://images.unsplash.com/photo-1506092309076-af15fb0051e3?w=1400&h=1050&fit=crop&q=80&fm=jpg",
+								"alt": "Aerial view of a neighborhood of houses with brown roofs",
+								"filename": "slate-copper-aerial.jpg"
 							}
 						},
 						{
@@ -1358,11 +1358,11 @@
 							"primary_cta_label": "Get a free estimate",
 							"primary_cta_url": "/contact",
 							"image": {
-								"$media": {
-									"url": "https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?w=2400&h=1200&fit=crop&q=80&fm=jpg",
-									"alt": "Roofer working on a new clay tile roof behind scaffolding",
-									"filename": "slate-copper-tile.jpg"
-								}
+								"provider": "external",
+								"id": "01M97J5ECGPDYTZX22H2Z633YZ",
+								"src": "https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?w=2400&h=1200&fit=crop&q=80&fm=jpg",
+								"alt": "Roofer working on a new clay tile roof behind scaffolding",
+								"filename": "slate-copper-tile.jpg"
 							},
 							"show_phone": false,
 							"compact": true
@@ -1430,11 +1430,11 @@
 							"cta_label": "Ask about metal",
 							"cta_url": "/contact",
 							"image": {
-								"$media": {
-									"url": "https://images.unsplash.com/photo-1654954878521-0d8530e8c347?w=1200&h=1500&fit=crop&q=80&fm=jpg",
-									"alt": "White house with a dark standing-seam metal roof",
-									"filename": "slate-copper-metal.jpg"
-								}
+								"provider": "external",
+								"id": "01M97J5ECGS74TCSB6CEZNGFP6",
+								"src": "https://images.unsplash.com/photo-1654954878521-0d8530e8c347?w=1200&h=1500&fit=crop&q=80&fm=jpg",
+								"alt": "White house with a dark standing-seam metal roof",
+								"filename": "slate-copper-metal.jpg"
 							},
 							"image_note": "Davidson · standing seam, Charcoal"
 						},
@@ -1450,11 +1450,11 @@
 							"cta_label": "Call the storm line",
 							"cta_url": "tel:+17045550148",
 							"image": {
-								"$media": {
-									"url": "https://images.unsplash.com/photo-1707897283689-395e418e4f19?w=1200&h=1500&fit=crop&q=80&fm=jpg",
-									"alt": "Concrete tile roof around a chimney during a leak repair",
-									"filename": "slate-copper-repair.jpg"
-								}
+								"provider": "external",
+								"id": "01M97J5ECGCKW0G5BF418Q7CV0",
+								"src": "https://images.unsplash.com/photo-1707897283689-395e418e4f19?w=1200&h=1500&fit=crop&q=80&fm=jpg",
+								"alt": "Concrete tile roof around a chimney during a leak repair",
+								"filename": "slate-copper-repair.jpg"
 							},
 							"image_first": true,
 							"image_note": "Huntersville · hail repair"
@@ -1469,11 +1469,11 @@
 							"body": "Seamless six-inch gutters formed on site, oversized downspouts, and rebuilt fascia wherever the old gutters let the wood rot.",
 							"points": "Seamless aluminum in 25 colors\nFascia and soffit repair\nLeaf guards that don't clog",
 							"image": {
-								"$media": {
-									"url": "https://images.unsplash.com/photo-1635958854453-214b7af60fb5?w=1200&h=1500&fit=crop&q=80&fm=jpg",
-									"alt": "Shingle roof edge with painted fascia and rafter tails against the sky",
-									"filename": "slate-copper-eave.jpg"
-								}
+								"provider": "external",
+								"id": "01M97J5ECG7057XEWPJB2G7XSY",
+								"src": "https://images.unsplash.com/photo-1635958854453-214b7af60fb5?w=1200&h=1500&fit=crop&q=80&fm=jpg",
+								"alt": "Shingle roof edge with painted fascia and rafter tails against the sky",
+								"filename": "slate-copper-eave.jpg"
 							},
 							"image_note": "Concord · fascia and gutter rebuild"
 						},
@@ -1505,11 +1505,11 @@
 							"headline": "A family roofing company, two generations in.",
 							"subheadline": "Started by Ray Calloway with one truck in 2009. Run today by Ray and his daughter Jen, with crews who have been with us for years.",
 							"image": {
-								"$media": {
-									"url": "https://images.unsplash.com/photo-1723024910180-8d35493db2cc?w=2400&h=1200&fit=crop&q=80&fm=jpg",
-									"alt": "Close-up of an old slate roof with mixed copper and grey tiles",
-									"filename": "slate-copper-slate.jpg"
-								}
+								"provider": "external",
+								"id": "01M97J5ECGM10BJZK2W0J6MRF2",
+								"src": "https://images.unsplash.com/photo-1723024910180-8d35493db2cc?w=2400&h=1200&fit=crop&q=80&fm=jpg",
+								"alt": "Close-up of an old slate roof with mixed copper and grey tiles",
+								"filename": "slate-copper-slate.jpg"
 							},
 							"show_phone": false,
 							"compact": true
@@ -1578,11 +1578,11 @@
 							"body": "Every installer is a W-2 employee, trained and certified by the manufacturer, and covered by our workers' comp. A Slate & Copper foreman is on site for every job.",
 							"points": "Manufacturer-certified installers\nFull liability and workers' comp\nOSHA safety training for every crew",
 							"image": {
-								"$media": {
-									"url": "https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?w=1200&h=1500&fit=crop&q=80&fm=jpg",
-									"alt": "Roofer working on a new clay tile roof behind scaffolding",
-									"filename": "slate-copper-tile.jpg"
-								}
+								"provider": "external",
+								"id": "01M97J5ECG5CND3AS5ZYN7G66R",
+								"src": "https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?w=1200&h=1500&fit=crop&q=80&fm=jpg",
+								"alt": "Roofer working on a new clay tile roof behind scaffolding",
+								"filename": "slate-copper-tile.jpg"
 							},
 							"image_note": "Fort Mill · clay tile restoration"
 						},
@@ -1625,11 +1625,11 @@
 							"headline": "Within about 40 minutes of uptown.",
 							"areas": "Charlotte\nMatthews\nMint Hill\nHuntersville\nCornelius\nDavidson\nConcord\nMooresville\nGastonia\nFort Mill, SC\nRock Hill, SC\nIndian Land, SC",
 							"image": {
-								"$media": {
-									"url": "https://images.unsplash.com/photo-1506092309076-af15fb0051e3?w=1400&h=1050&fit=crop&q=80&fm=jpg",
-									"alt": "Aerial view of a neighborhood of houses with brown roofs",
-									"filename": "slate-copper-aerial.jpg"
-								}
+								"provider": "external",
+								"id": "01M97J5ECGFEYYQD3DKCF1PBXS",
+								"src": "https://images.unsplash.com/photo-1506092309076-af15fb0051e3?w=1400&h=1050&fit=crop&q=80&fm=jpg",
+								"alt": "Aerial view of a neighborhood of houses with brown roofs",
+								"filename": "slate-copper-aerial.jpg"
 							}
 						}
 					]
@@ -1761,11 +1761,11 @@
 				"data": {
 					"title": "Full replacement on a Myers Park colonial",
 					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1716175005414-cc86be72ed82?w=1600&h=1100&fit=crop&q=80&fm=jpg",
-							"alt": "Colonial house with a new dark shingle roof, dormers and a brick chimney",
-							"filename": "slate-copper-colonial.jpg"
-						}
+						"provider": "external",
+						"id": "01M97J5ECGY0SMRCMA717T1EEJ",
+						"src": "https://images.unsplash.com/photo-1716175005414-cc86be72ed82?w=1600&h=1100&fit=crop&q=80&fm=jpg",
+						"alt": "Colonial house with a new dark shingle roof, dormers and a brick chimney",
+						"filename": "slate-copper-colonial.jpg"
 					},
 					"service": "Roof replacement",
 					"location": "Myers Park, Charlotte",
@@ -1814,11 +1814,11 @@
 				"data": {
 					"title": "Standing-seam metal on a Davidson modern",
 					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1654954878521-0d8530e8c347?w=1600&h=1100&fit=crop&q=80&fm=jpg",
-							"alt": "White house with a dark standing-seam metal roof",
-							"filename": "slate-copper-metal.jpg"
-						}
+						"provider": "external",
+						"id": "01M97J5ECG3CYSFXD44RP1V6R7",
+						"src": "https://images.unsplash.com/photo-1654954878521-0d8530e8c347?w=1600&h=1100&fit=crop&q=80&fm=jpg",
+						"alt": "White house with a dark standing-seam metal roof",
+						"filename": "slate-copper-metal.jpg"
 					},
 					"service": "Metal roofing",
 					"location": "Davidson",
@@ -1867,11 +1867,11 @@
 				"data": {
 					"title": "Hail claim and leak repair in Huntersville",
 					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1707897283689-395e418e4f19?w=1600&h=1100&fit=crop&q=80&fm=jpg",
-							"alt": "Concrete tile roof around a chimney during a leak repair",
-							"filename": "slate-copper-repair.jpg"
-						}
+						"provider": "external",
+						"id": "01M97J5ECGXC9FWJ6SGWRPQCP5",
+						"src": "https://images.unsplash.com/photo-1707897283689-395e418e4f19?w=1600&h=1100&fit=crop&q=80&fm=jpg",
+						"alt": "Concrete tile roof around a chimney during a leak repair",
+						"filename": "slate-copper-repair.jpg"
 					},
 					"service": "Storm damage",
 					"location": "Huntersville",
@@ -1920,11 +1920,11 @@
 				"data": {
 					"title": "Clay tile restoration in Fort Mill",
 					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?w=1600&h=1100&fit=crop&q=80&fm=jpg",
-							"alt": "Roofer working on a new clay tile roof behind scaffolding",
-							"filename": "slate-copper-tile.jpg"
-						}
+						"provider": "external",
+						"id": "01M97J5ECGPGWFADSR1131P6RC",
+						"src": "https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?w=1600&h=1100&fit=crop&q=80&fm=jpg",
+						"alt": "Roofer working on a new clay tile roof behind scaffolding",
+						"filename": "slate-copper-tile.jpg"
 					},
 					"service": "Roof replacement",
 					"location": "Fort Mill, SC",
@@ -1973,11 +1973,11 @@
 				"data": {
 					"title": "Gutter and fascia rebuild in Concord",
 					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1635958854453-214b7af60fb5?w=1600&h=1100&fit=crop&q=80&fm=jpg",
-							"alt": "Shingle roof edge with painted fascia and rafter tails against the sky",
-							"filename": "slate-copper-eave.jpg"
-						}
+						"provider": "external",
+						"id": "01M97J5ECGZJCKK9GE51WVTP59",
+						"src": "https://images.unsplash.com/photo-1635958854453-214b7af60fb5?w=1600&h=1100&fit=crop&q=80&fm=jpg",
+						"alt": "Shingle roof edge with painted fascia and rafter tails against the sky",
+						"filename": "slate-copper-eave.jpg"
 					},
 					"service": "Gutters & trim",
 					"location": "Concord",
@@ -2026,11 +2026,11 @@
 				"data": {
 					"title": "Slate repair on a 1920s Dilworth bungalow",
 					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1723024910180-8d35493db2cc?w=1600&h=1100&fit=crop&q=80&fm=jpg",
-							"alt": "Close-up of an old slate roof with mixed copper and grey tiles",
-							"filename": "slate-copper-slate.jpg"
-						}
+						"provider": "external",
+						"id": "01M97J5ECGHS1ET10WV7MY3NTA",
+						"src": "https://images.unsplash.com/photo-1723024910180-8d35493db2cc?w=1600&h=1100&fit=crop&q=80&fm=jpg",
+						"alt": "Close-up of an old slate roof with mixed copper and grey tiles",
+						"filename": "slate-copper-slate.jpg"
 					},
 					"service": "Roof repair",
 					"location": "Dilworth, Charlotte",
