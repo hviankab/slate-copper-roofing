@@ -1,8 +1,9 @@
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
-import { d1, r2 } from "@emdash-cms/cloudflare";
+import { d1 } from "@emdash-cms/cloudflare";
 import icon from "astro-iconset";
 import { defineConfig, fontProviders } from "astro/config";
+import { fileURLToPath } from "node:url";
 import emdash from "emdash/astro";
 import { Features } from "lightningcss";
 
@@ -76,7 +77,18 @@ export default defineConfig({
 		}),
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
-			storage: r2({ binding: "MEDIA" }),
+			// English-only admin: leaves the other translation catalogs out of the
+			// Worker bundle to fit the Workers free plan's 3 MB (gzip) script limit.
+			admin: { locales: ["en"] },
+			// No R2: uploads are disabled and images use external URLs.
+			// See src/storage/no-storage.ts. To re-enable uploads, import r2
+			// from @emdash-cms/cloudflare and use r2({ binding: "MEDIA" }).
+			storage: {
+				// Forward slashes: EmDash writes this path into a JS string, where
+				// Windows backslashes would be read as escape characters.
+				entrypoint: fileURLToPath(new URL("./src/storage/no-storage.ts", import.meta.url)).replaceAll("\\", "/"),
+				config: {},
+			},
 		}),
 	],
 	fonts: [

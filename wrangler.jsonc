@@ -10,12 +10,7 @@
 			"database_name": "slate-copper-roofing",
 		},
 	],
-	"r2_buckets": [
-		{
-			"binding": "MEDIA",
-			"bucket_name": "slate-copper-roofing-media",
-		},
-	],
+	// No R2 bucket: media uploads are disabled (see src/storage/no-storage.ts).
 	// Co-editing rooms, one Durable Object per entry being edited
 	"durable_objects": {
 		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
