@@ -1,0 +1,109 @@
+---
+import { Icon } from "astro-iconset/components";
+import { Image, type BlockComponentProps } from "emdash/ui";
+import type { PageContentBlock } from "../../../emdash-env";
+import { toLines } from "../../utils/text";
+
+type AreasBlock = Extract<PageContentBlock, { _type: "roof_areas" }>;
+type Props = BlockComponentProps<AreasBlock>;
+
+const { value } = Astro.props;
+const { anchor_id, eyebrow, headline, body, image } = value;
+const areas = toLines(value.areas);
+---
+
+<section id={anchor_id || undefined} class="section section--dark">
+	<div class:list={["container areas", { "areas--no-image": !image }]}>
+		<div class="areas__copy">
+			{eyebrow && <p class="label">{eyebrow}</p>}
+			<h2 class="display h2">{headline}</h2>
+			{body && <p class="lead">{body}</p>}
+			<ul class="areas__list" role="list">
+				{
+					areas.map((area) => (
+						<li>
+							<Icon name="ph:map-pin" aria-hidden="true" />
+							{area}
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		{
+			image && (
+				<figure class="photo areas__photo">
+					<Image image={image} sizes="(max-width: 960px) 100vw, 540px" />
+				</figure>
+			)
+		}
+	</div>
+</section>
+
+<style>
+	.areas {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+		gap: clamp(40px, 6vw, 96px);
+		align-items: center;
+	}
+
+	.areas--no-image {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.areas__copy {
+		display: grid;
+		gap: 22px;
+		justify-items: start;
+	}
+
+	.areas__list {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		width: 100%;
+		margin-top: 12px;
+		border-top: 1px solid var(--color-border-dark);
+	}
+
+	.areas__list li {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--color-border-dark);
+		font-weight: 500;
+	}
+
+	.areas__list :global(svg) {
+		width: 17px;
+		height: 17px;
+		flex: none;
+		color: var(--color-copper-light);
+	}
+
+	.areas__photo {
+		aspect-ratio: 1;
+		border: 1px solid var(--color-border-dark);
+		padding: 10px;
+		background: transparent;
+	}
+
+	.areas__photo :global(img) {
+		filter: saturate(0.85) contrast(1.05);
+	}
+
+	@media (max-width: 960px) {
+		.areas {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.areas__photo {
+			aspect-ratio: 16 / 9;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.areas__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

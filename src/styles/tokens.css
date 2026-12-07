@@ -1,0 +1,79 @@
+/*
+  tokens.css -- design tokens for the Slate & Copper Roofing template.
+  To retheme a client site, override these in src/styles/theme.css
+  instead of editing this file (theme.css is unlayered, so it wins).
+
+  The palette: warm paper, roofing slate, and copper with a patina green
+  for small success marks. Fonts are loaded in astro.config.mjs:
+  --font-body (Instrument Sans), --font-display (Big Shoulders Display)
+  and --font-mono (IBM Plex Mono, for labels and specs).
+*/
+
+@layer base {
+	:root {
+		color-scheme: light;
+
+		/* Paper */
+		--color-bg: #f3efe7;
+		--color-sunken: #e9e3d6;
+		--color-surface: #fbf9f4;
+
+		/* Slate */
+		--color-slate-950: #121618;
+		--color-slate-900: #1a1f22;
+		--color-slate-800: #262d31;
+		--color-slate-700: #353e43;
+		--color-slate-500: #5d686e;
+		--color-slate-300: #a3aaad;
+
+		/* Copper and patina */
+		--color-copper: #b25d27;
+		--color-copper-deep: #8e4519;
+		--color-copper-light: #dc8d55;
+		--color-copper-pale: #f2dcc8;
+		--color-patina: #3f7f70;
+		--color-patina-pale: #d5e6df;
+
+		/* Roles */
+		--color-text: var(--color-slate-900);
+		--color-text-secondary: #49535a;
+		--color-muted: #727b80;
+		--color-border: rgb(26 31 34 / 0.12);
+		--color-border-strong: rgb(26 31 34 / 0.24);
+		--color-brand: var(--color-copper);
+		--color-brand-strong: var(--color-copper-deep);
+		--color-on-brand: #fff8f1;
+		--color-on-dark: #f3efe7;
+		--color-on-dark-muted: rgb(243 239 231 / 0.66);
+		--color-border-dark: rgb(243 239 231 / 0.14);
+		--color-star: #e0a02c;
+
+		/* Standing-seam texture for dark panels */
+		--seams: repeating-linear-gradient(
+			90deg,
+			transparent 0 63px,
+			rgb(255 255 255 / 0.035) 63px 64px
+		);
+
+		/* Typography */
+		--font-size-display: clamp(56px, 9vw, 132px);
+		--font-size-h2: clamp(40px, 5.4vw, 76px);
+		--font-size-h3: clamp(26px, 2.4vw, 32px);
+		--font-size-lead: clamp(17px, 1.4vw, 20px);
+		--leading-display: 0.86;
+		--leading-body: 1.6;
+
+		/* Layout */
+		--wide-width: 1240px;
+		--gutter: clamp(20px, 4vw, 40px);
+		--section-space: clamp(72px, 9vw, 136px);
+		--header-height: 76px;
+
+		/* Shape: crisp corners, with a notched corner as the roof-pitch motif */
+		--radius: 3px;
+		--notch: 14px;
+
+		--ease-out: cubic-bezier(0.2, 0, 0, 1);
+		--shadow-card: 0 1px 0 var(--color-border), 0 18px 40px -28px rgb(18 22 24 / 0.45);
+	}
+}

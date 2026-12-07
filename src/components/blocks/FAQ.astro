@@ -1,0 +1,128 @@
+---
+import { Icon } from "astro-iconset/components";
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageContentBlock } from "../../../emdash-env";
+import { toParagraphs } from "../../utils/text";
+
+type FaqBlock = Extract<PageContentBlock, { _type: "roof_faq" }>;
+type Props = BlockComponentProps<FaqBlock>;
+
+const { value } = Astro.props;
+const { anchor_id, eyebrow, headline, intro, items } = value;
+---
+
+<section id={anchor_id || undefined} class="section">
+	<div class="container faq">
+		<header class="faq__head">
+			{eyebrow && <p class="label">{eyebrow}</p>}
+			{headline && <h2 class="display h2">{headline}</h2>}
+			{intro && <p class="lead">{intro}</p>}
+		</header>
+		<div class="faq__list">
+			{
+				items.map((item, index) => (
+					<details class="faq__item" open={index === 0}>
+						<summary>
+							<span>{item.question}</span>
+							<span class="faq__toggle" aria-hidden="true"><Icon name="ph:plus" /></span>
+						</summary>
+						<div class="faq__answer">
+							{toParagraphs(item.answer).map((paragraph) => (
+								<p>{paragraph}</p>
+							))}
+						</div>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.faq {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+		gap: clamp(40px, 6vw, 96px);
+		align-items: start;
+	}
+
+	.faq__head {
+		position: sticky;
+		top: calc(var(--header-height) + 32px);
+		display: grid;
+		gap: 22px;
+		justify-items: start;
+	}
+
+	.faq__list {
+		border-top: 2px solid var(--color-text);
+	}
+
+	.faq__item {
+		border-bottom: 1px solid var(--color-border-strong);
+	}
+
+	.faq__item summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		padding: 24px 0;
+		font-weight: 600;
+		font-size: 19px;
+		line-height: 1.35;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.faq__item summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq__toggle {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 32px;
+		height: 32px;
+		background: var(--color-copper-pale);
+		color: var(--color-copper-deep);
+		transition: background-color 220ms var(--ease-out);
+	}
+
+	.faq__toggle :global(svg) {
+		width: 18px;
+		height: 18px;
+		transition: transform 220ms var(--ease-out);
+	}
+
+	.faq__item[open] .faq__toggle {
+		background: var(--color-copper);
+		color: var(--color-on-brand);
+	}
+
+	.faq__item[open] .faq__toggle :global(svg) {
+		transform: rotate(45deg);
+	}
+
+	.faq__item summary:hover > span:first-child {
+		color: var(--color-copper-deep);
+	}
+
+	.faq__answer {
+		display: grid;
+		gap: 12px;
+		max-width: 62ch;
+		padding-bottom: 26px;
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 900px) {
+		.faq {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.faq__head {
+			position: static;
+		}
+	}
+</style>

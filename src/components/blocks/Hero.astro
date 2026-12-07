@@ -1,0 +1,247 @@
+---
+import { Icon } from "astro-iconset/components";
+import { sanitizeHref } from "emdash";
+import { Image, type BlockComponentProps } from "emdash/ui";
+import type { PageContentBlock } from "../../../emdash-env";
+import { getBusiness } from "../../utils/business";
+import { toLines } from "../../utils/text";
+
+type HeroBlock = Extract<PageContentBlock, { _type: "roof_hero" }>;
+type Props = BlockComponentProps<HeroBlock>;
+
+const { value } = Astro.props;
+const { anchor_id, eyebrow, headline, subheadline, image, compact } = value;
+const badges = toLines(value.badges);
+const showPhone = value.show_phone !== false && !compact;
+const business = showPhone ? await getBusiness() : undefined;
+
+const primary =
+	value.primary_cta_label && value.primary_cta_url
+		? { label: value.primary_cta_label, url: sanitizeHref(value.primary_cta_url) }
+		: undefined;
+const secondary =
+	value.secondary_cta_label && value.secondary_cta_url
+		? { label: value.secondary_cta_label, url: sanitizeHref(value.secondary_cta_url) }
+		: undefined;
+---
+
+<section
+	id={anchor_id || undefined}
+	class:list={["hero on-dark", { "hero--compact": compact, "hero--no-image": !image }]}
+>
+	{
+		image && (
+			<div class="hero__bg" aria-hidden="true">
+				<Image image={image} priority sizes="100vw" />
+			</div>
+		)
+	}
+	<div class="container hero__inner">
+		<div class="hero__copy">
+			{eyebrow && <p class="label">{eyebrow}</p>}
+			<h1 class="display hero__headline">{headline}</h1>
+			{subheadline && <p class="lead hero__lead">{subheadline}</p>}
+			{
+				(primary || secondary) && (
+					<div class="actions">
+						{primary && (
+							<a href={primary.url} class="btn">
+								{primary.label}
+								<Icon name="ph:arrow-right" aria-hidden="true" />
+							</a>
+						)}
+						{secondary && (
+							<a href={secondary.url} class="btn btn--ghost">
+								{secondary.label}
+							</a>
+						)}
+					</div>
+				)
+			}
+			{
+				badges.length > 0 && (
+					<ul class="hero__badges" role="list">
+						{badges.map((badge) => (
+							<li>
+								<Icon name="ph:seal-check" aria-hidden="true" />
+								{badge}
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</div>
+		{
+			business?.phone && (
+				<aside class="hero__card" aria-label="Call us">
+					<p class="label">{business.emergencyLabel ?? "Call us"}</p>
+					<a href={business.phoneHref} class="hero__phone display">
+						{business.phone}
+					</a>
+					{business.hours && <p class="hero__card-meta">Office: {business.hours}</p>}
+					<p class="hero__card-meta">Active leak? We tarp the same day.</p>
+					{primary && (
+						<a href={primary.url} class="text-link">
+							Or book online
+							<Icon name="ph:arrow-up-right" aria-hidden="true" />
+						</a>
+					)}
+				</aside>
+			)
+		}
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		align-items: flex-end;
+		min-height: min(88vh, 860px);
+		padding-block: clamp(120px, 16vw, 200px) clamp(48px, 6vw, 88px);
+		background: var(--seams), var(--color-slate-900);
+		color: var(--color-on-dark);
+		overflow: hidden;
+	}
+
+	.hero--compact {
+		min-height: 0;
+		padding-block: clamp(96px, 12vw, 160px) clamp(48px, 6vw, 80px);
+	}
+
+	.hero__bg {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+	}
+
+	.hero__bg :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.hero__bg::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, rgb(18 22 24 / 0.92) 0%, rgb(18 22 24 / 0.72) 45%, rgb(18 22 24 / 0.25) 100%),
+			linear-gradient(0deg, rgb(18 22 24 / 0.7) 0%, transparent 45%);
+	}
+
+	.hero__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 48px;
+		align-items: end;
+	}
+
+	.hero__copy {
+		display: grid;
+		gap: 26px;
+		justify-items: start;
+		max-width: 860px;
+	}
+
+	.hero__headline {
+		font-size: var(--font-size-display);
+		max-width: 11ch;
+	}
+
+	.hero--compact .hero__headline {
+		font-size: clamp(48px, 7vw, 100px);
+		max-width: 14ch;
+	}
+
+	.hero__lead {
+		max-width: 52ch;
+		color: rgb(243 239 231 / 0.82);
+	}
+
+	.hero .btn--ghost {
+		color: var(--color-on-dark);
+	}
+
+	.hero__badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px 24px;
+		margin-top: 6px;
+		padding-top: 22px;
+		border-top: 1px solid var(--color-border-dark);
+		font-size: 14.5px;
+		color: rgb(243 239 231 / 0.86);
+	}
+
+	.hero__badges li {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.hero__badges :global(svg) {
+		width: 18px;
+		height: 18px;
+		color: var(--color-copper-light);
+	}
+
+	.hero__card {
+		display: grid;
+		gap: 10px;
+		justify-items: start;
+		width: 320px;
+		padding: 26px 28px 28px;
+		background: var(--color-bg);
+		color: var(--color-text);
+		border-top: 5px solid var(--color-copper);
+		clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+	}
+
+	.hero__card .label {
+		color: var(--color-copper-deep);
+	}
+
+	.hero__phone {
+		font-size: 40px;
+		white-space: nowrap;
+		line-height: 1;
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.hero__phone:hover {
+		color: var(--color-copper-deep);
+	}
+
+	.hero__card-meta {
+		font-size: 14.5px;
+		color: var(--color-text-secondary);
+	}
+
+	.hero__card .text-link {
+		margin-top: 8px;
+	}
+
+	@media (max-width: 1060px) {
+		.hero__inner {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.hero__card {
+			width: min(100%, 420px);
+		}
+	}
+
+	@media (max-width: 640px) {
+		.hero {
+			min-height: 0;
+		}
+		.hero__bg::after {
+			background: linear-gradient(0deg, rgb(18 22 24 / 0.94) 20%, rgb(18 22 24 / 0.55) 100%);
+		}
+		.hero__card {
+			display: none;
+		}
+	}
+</style>

@@ -1,0 +1,41 @@
+---
+import { Icon } from "astro-iconset/components";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found">
+	<section class="not-found">
+		<div class="container empty-state">
+			<p class="label">Error 404</p>
+			<h1 class="display not-found__title">This page blew off the roof.</h1>
+			<p class="lead">The page you're looking for doesn't exist or has moved.</p>
+			<div class="actions">
+				<a href="/" class="btn">
+					Back to home
+					<Icon name="ph:arrow-right" aria-hidden="true" />
+				</a>
+				<a href="/contact" class="btn btn--ghost">Contact us</a>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.not-found {
+		background: var(--seams), var(--color-slate-900);
+		color: var(--color-on-dark);
+	}
+
+	.not-found .label {
+		color: var(--color-copper-light);
+	}
+
+	.not-found .lead {
+		color: var(--color-on-dark-muted);
+	}
+
+	.not-found__title {
+		font-size: clamp(56px, 9vw, 128px);
+		max-width: 12ch;
+	}
+</style>

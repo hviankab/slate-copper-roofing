@@ -1,0 +1,332 @@
+---
+import { Icon } from "astro-iconset/components";
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageContentBlock } from "../../../emdash-env";
+import { getBusiness } from "../../utils/business";
+import { toLines, toParagraphs } from "../../utils/text";
+
+type QuoteBlock = Extract<PageContentBlock, { _type: "roof_quote_form" }>;
+type Props = BlockComponentProps<QuoteBlock>;
+
+const { value } = Astro.props;
+const { anchor_id, eyebrow, headline, success_note } = value;
+const business = await getBusiness();
+const paragraphs = toParagraphs(value.body);
+const options = toLines(value.service_options);
+const submitLabel = value.submit_label?.trim() || "Request a free inspection";
+
+// With an endpoint (Formspree, Web3Forms, Basin...) the form posts there.
+// Without one it falls back to opening the visitor's email app.
+const endpoint = value.form_action?.trim();
+const action = endpoint || (business.email ? `mailto:${business.email}?subject=Inspection request` : undefined);
+const isMailto = !endpoint;
+const isEditor = !!Astro.locals.user;
+const formId = `quote-${value._key}`;
+---
+
+<section id={anchor_id || undefined} class="section quote">
+	<div class="container quote__inner">
+		<div class="quote__intro">
+			{eyebrow && <p class="label">{eyebrow}</p>}
+			<h1 class="display h2">{headline}</h1>
+			{paragraphs.map((paragraph) => <p class="lead">{paragraph}</p>)}
+
+			<dl class="quote__contact">
+				{
+					business.phone && (
+						<div>
+							<dt>
+								<Icon name="ph:phone-call" aria-hidden="true" />
+								{business.emergencyLabel ?? "Phone"}
+							</dt>
+							<dd>
+								<a href={business.phoneHref} class="display quote__phone">
+									{business.phone}
+								</a>
+							</dd>
+						</div>
+					)
+				}
+				{
+					business.email && (
+						<div>
+							<dt>
+								<Icon name="ph:envelope" aria-hidden="true" />
+								Email
+							</dt>
+							<dd>
+								<a href={`mailto:${business.email}`}>{business.email}</a>
+							</dd>
+						</div>
+					)
+				}
+				{
+					business.address && (
+						<div>
+							<dt>
+								<Icon name="ph:map-pin" aria-hidden="true" />
+								Office
+							</dt>
+							<dd class="quote__address">{business.address}</dd>
+						</div>
+					)
+				}
+				{
+					business.hours && (
+						<div>
+							<dt>
+								<Icon name="ph:clock" aria-hidden="true" />
+								Hours
+							</dt>
+							<dd>{business.hours}</dd>
+						</div>
+					)
+				}
+			</dl>
+		</div>
+
+		<form
+			class="quote__form"
+			id={formId}
+			action={action}
+			method="post"
+			enctype={isMailto ? "text/plain" : undefined}
+		>
+			<p class="quote__form-title display">Free inspection request</p>
+			{
+				isEditor && isMailto && (
+					<p class="quote__notice">
+						<Icon name="ph:warning" aria-hidden="true" />
+						Editor note: add a form endpoint URL in this block's settings so leads arrive
+						without opening the visitor's email app.
+					</p>
+				)
+			}
+			<div class="field-row">
+				<label class="field">
+					<span>Full name</span>
+					<input type="text" name="name" autocomplete="name" required />
+				</label>
+				<label class="field">
+					<span>Phone</span>
+					<input type="tel" name="phone" autocomplete="tel" required />
+				</label>
+			</div>
+			<label class="field">
+				<span>Email</span>
+				<input type="email" name="email" autocomplete="email" required />
+			</label>
+			<label class="field">
+				<span>Property address</span>
+				<input type="text" name="address" autocomplete="street-address" />
+			</label>
+			{
+				options.length > 0 && (
+					<label class="field">
+						<span>What do you need?</span>
+						<select name="service" required>
+							<option value="">Choose one</option>
+							{options.map((option) => (
+								<option>{option}</option>
+							))}
+						</select>
+					</label>
+				)
+			}
+			<label class="field">
+				<span>Tell us what's going on <em>(optional)</em></span>
+				<textarea name="message" rows="4"></textarea>
+			</label>
+			<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true" />
+			<button type="submit" class="btn quote__submit">
+				{submitLabel}
+				<Icon name="ph:arrow-right" aria-hidden="true" />
+			</button>
+			{success_note && <p class="quote__note">{success_note}</p>}
+		</form>
+	</div>
+</section>
+
+<style>
+	.quote {
+		padding-block-start: clamp(64px, 8vw, 112px);
+	}
+
+	.quote__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		gap: clamp(40px, 6vw, 96px);
+		align-items: start;
+	}
+
+	.quote__intro {
+		display: grid;
+		gap: 22px;
+		justify-items: start;
+	}
+
+	.quote__contact {
+		display: grid;
+		width: 100%;
+		margin-top: 16px;
+		border-top: 2px solid var(--color-text);
+	}
+
+	.quote__contact > div {
+		display: grid;
+		grid-template-columns: 150px minmax(0, 1fr);
+		gap: 16px;
+		align-items: baseline;
+		padding: 18px 0;
+		border-bottom: 1px solid var(--color-border-strong);
+	}
+
+	.quote__contact dt {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-family: var(--font-mono);
+		font-size: 12px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.quote__contact dt :global(svg) {
+		width: 16px;
+		height: 16px;
+		color: var(--color-copper);
+	}
+
+	.quote__contact dd {
+		font-weight: 500;
+	}
+
+	.quote__contact a {
+		text-decoration: none;
+	}
+
+	.quote__contact a:hover {
+		color: var(--color-copper-deep);
+	}
+
+	.quote__phone {
+		font-size: 34px;
+	}
+
+	.quote__address {
+		white-space: pre-line;
+	}
+
+	.quote__form {
+		display: grid;
+		gap: 18px;
+		padding: clamp(28px, 4vw, 44px);
+		background: var(--color-surface);
+		border-top: 6px solid var(--color-copper);
+		box-shadow: var(--shadow-card);
+	}
+
+	.quote__form-title {
+		font-size: 30px;
+		margin-bottom: 4px;
+	}
+
+	.quote__notice {
+		display: flex;
+		gap: 10px;
+		padding: 12px 14px;
+		background: var(--color-copper-pale);
+		font-size: 14px;
+		line-height: 1.45;
+	}
+
+	.quote__notice :global(svg) {
+		flex: none;
+		width: 18px;
+		height: 18px;
+		margin-top: 1px;
+		color: var(--color-copper-deep);
+	}
+
+	.field-row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 18px;
+	}
+
+	.field {
+		display: grid;
+		gap: 7px;
+	}
+
+	.field > span {
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.field em {
+		font-style: normal;
+		font-weight: 400;
+		color: var(--color-muted);
+	}
+
+	.field input,
+	.field select,
+	.field textarea {
+		width: 100%;
+		min-height: 50px;
+		padding: 12px 14px;
+		border: 1px solid var(--color-border-strong);
+		border-bottom-width: 2px;
+		border-radius: 0;
+		background: var(--color-bg);
+		color: var(--color-text);
+		font: inherit;
+		font-size: 16px;
+		transition:
+			border-color 160ms var(--ease-out),
+			background-color 160ms var(--ease-out);
+	}
+
+	.field textarea {
+		resize: vertical;
+	}
+
+	.field input:focus,
+	.field select:focus,
+	.field textarea:focus {
+		outline: none;
+		border-color: var(--color-copper);
+		background: #fff;
+	}
+
+	.quote__submit {
+		width: 100%;
+		margin-top: 6px;
+		min-height: 58px;
+		font-size: 16px;
+	}
+
+	.quote__note {
+		font-size: 13.5px;
+		color: var(--color-muted);
+		text-align: center;
+	}
+
+	@media (max-width: 960px) {
+		.quote__inner {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 560px) {
+		.field-row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.quote__contact > div {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 6px;
+		}
+	}
+</style>

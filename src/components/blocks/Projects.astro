@@ -1,0 +1,58 @@
+---
+import { Icon } from "astro-iconset/components";
+import { sanitizeHref } from "emdash";
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageContentBlock } from "../../../emdash-env";
+import ProjectCard from "../ProjectCard.astro";
+import { getProjects } from "../../utils/projects";
+
+type ProjectsBlock = Extract<PageContentBlock, { _type: "roof_projects" }>;
+type Props = BlockComponentProps<ProjectsBlock>;
+
+const { value } = Astro.props;
+const { anchor_id, eyebrow, headline, service } = value;
+const count = Math.min(Math.max(Number(value.count) || 3, 1), 12);
+const { entries, cacheHint } = await getProjects({ limit: count, service });
+if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
+const ctaUrl = value.cta_url ? sanitizeHref(value.cta_url) : undefined;
+---
+
+{
+	entries.length > 0 && (
+		<section id={anchor_id || undefined} class="section section--sunken">
+			<div class="container">
+				<header class="section-head">
+					<div class="section-head__title">
+						{eyebrow && <p class="label">{eyebrow}</p>}
+						<h2 class="display h2">{headline}</h2>
+					</div>
+					{ctaUrl && value.cta_label && (
+						<a href={ctaUrl} class="btn btn--dark projects__cta">
+							{value.cta_label}
+							<Icon name="ph:arrow-right" aria-hidden="true" />
+						</a>
+					)}
+				</header>
+				<ul class="projects-grid" role="list">
+					{entries.map((project) => (
+						<li>
+							<ProjectCard project={project} />
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.projects__cta {
+		justify-self: end;
+	}
+
+	@media (max-width: 860px) {
+		.projects__cta {
+			justify-self: start;
+		}
+	}
+</style>

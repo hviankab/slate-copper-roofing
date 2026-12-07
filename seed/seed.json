@@ -1,0 +1,2094 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Slate & Copper Roofing",
+		"description": "A roofing contractor site with services, projects, reviews and a quote form",
+		"author": "NTV 360 sample"
+	},
+	"settings": {
+		"title": "Slate & Copper Roofing",
+		"tagline": "Roof replacement, repair and standing-seam metal across the Charlotte metro.",
+		"seo": {
+			"titleSeparator": "|"
+		}
+	},
+	"blockTypes": [
+		{
+			"slug": "roof_hero",
+			"label": "Hero",
+			"description": "Full-width photo intro with a headline, buttons and trust badges",
+			"icon": "sparkle",
+			"category": "Roofing site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Small label above the headline",
+							"type": "string"
+						},
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "subheadline",
+							"label": "Subheadline",
+							"type": "text"
+						},
+						{
+							"slug": "primary_cta_label",
+							"label": "Primary button text",
+							"type": "string"
+						},
+						{
+							"slug": "primary_cta_url",
+							"label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "secondary_cta_label",
+							"label": "Secondary button text",
+							"type": "string"
+						},
+						{
+							"slug": "secondary_cta_url",
+							"label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "image",
+							"label": "Background photo",
+							"type": "image"
+						},
+						{
+							"slug": "badges",
+							"label": "Trust badges (one per line)",
+							"type": "text"
+						},
+						{
+							"slug": "show_phone",
+							"label": "Show the phone number card",
+							"type": "boolean",
+							"defaultValue": true
+						},
+						{
+							"slug": "compact",
+							"label": "Compact (for inner pages)",
+							"type": "boolean",
+							"defaultValue": false
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#services)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "roof_stats",
+			"label": "Stats strip",
+			"description": "A row of big numbers, such as years in business or roofs installed",
+			"icon": "chart-bar",
+			"category": "Roofing site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Label (optional, small text before the numbers)",
+							"type": "string"
+						},
+						{
+							"slug": "stats",
+							"label": "Stats",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 5,
+								"subFields": [
+									{
+										"slug": "value",
+										"label": "Value",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "label",
+										"label": "Label",
+										"type": "string",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "dark",
+							"label": "Dark background",
+							"type": "boolean",
+							"defaultValue": false
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#services)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "roof_services",
+			"label": "Services",
+			"description": "Numbered service cards with an icon, text and optional link",
+			"icon": "squares-four",
+			"category": "Roofing site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "intro",
+							"label": "Intro",
+							"type": "text"
+						},
+						{
+							"slug": "services",
+							"label": "Services",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 9,
+								"subFields": [
+									{
+										"slug": "icon",
+										"label": "Icon",
+										"type": "select",
+										"required": true,
+										"options": [
+											"shingles",
+											"metal",
+											"repair",
+											"storm",
+											"gutters",
+											"inspection",
+											"skylight",
+											"ventilation",
+											"commercial",
+											"warranty"
+										]
+									},
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "description",
+										"label": "Description",
+										"type": "text",
+										"required": true
+									},
+									{
+										"slug": "link_label",
+										"label": "Link text",
+										"type": "string"
+									},
+									{
+										"slug": "link_url",
+										"label": "Link (starts with /, https://, mailto:, tel: or #)",
+										"type": "string",
+										"validation": {
+											"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+										}
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#services)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "roof_split",
+			"label": "Text and photo",
+			"description": "A photo beside a headline, paragraph and checklist",
+			"icon": "square-half",
+			"category": "Roofing site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "body",
+							"label": "Body (leave a blank line between paragraphs)",
+							"type": "text"
+						},
+						{
+							"slug": "points",
+							"label": "Checklist (one item per line)",
+							"type": "text"
+						},
+						{
+							"slug": "cta_label",
+							"label": "Link text",
+							"type": "string"
+						},
+						{
+							"slug": "cta_url",
+							"label": "Link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "image",
+							"label": "Photo",
+							"type": "image"
+						},
+						{
+							"slug": "image_note",
+							"label": "Note on the photo (e.g. project name)",
+							"type": "string"
+						},
+						{
+							"slug": "image_first",
+							"label": "Show the photo first",
+							"type": "boolean",
+							"defaultValue": false
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#services)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "roof_process",
+			"label": "Process steps",
+			"description": "Numbered steps that explain how a job works",
+			"icon": "list-numbers",
+			"category": "Roofing site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "steps",
+							"label": "Steps",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 2,
+								"maxItems": 6,
+								"subFields": [
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "description",
+										"label": "Description",
+										"type": "text",
+										"required": true
+									},
+									{
+										"slug": "duration",
+										"label": "Time it takes (e.g. Day 1)",
+										"type": "string"
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#services)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "roof_projects",
+			"label": "Recent projects",
+			"description": "Shows the latest entries from the Projects collection",
+			"icon": "images",
+			"category": "Roofing site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "count",
+							"label": "How many projects to show",
+							"type": "integer",
+							"defaultValue": 3,
+							"validation": {
+								"min": 1,
+								"max": 12
+							}
+						},
+						{
+							"slug": "service",
+							"label": "Only show this service (optional)",
+							"type": "select",
+							"validation": {
+								"options": [
+									"Roof replacement",
+									"Roof repair",
+									"Metal roofing",
+									"Storm damage",
+									"Gutters & trim"
+								]
+							}
+						},
+						{
+							"slug": "cta_label",
+							"label": "Link text",
+							"type": "string"
+						},
+						{
+							"slug": "cta_url",
+							"label": "Link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#services)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "roof_reviews",
+			"label": "Reviews",
+			"description": "Customer reviews with star ratings and an overall score",
+			"icon": "quotes",
+			"category": "Roofing site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "rating",
+							"label": "Overall rating (e.g. 4.9)",
+							"type": "string"
+						},
+						{
+							"slug": "rating_note",
+							"label": "Rating note (e.g. 312 Google reviews)",
+							"type": "string"
+						},
+						{
+							"slug": "reviews",
+							"label": "Reviews",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 9,
+								"subFields": [
+									{
+										"slug": "quote",
+										"label": "Review",
+										"type": "text",
+										"required": true
+									},
+									{
+										"slug": "author",
+										"label": "Name",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "location",
+										"label": "Neighborhood or city",
+										"type": "string"
+									},
+									{
+										"slug": "job",
+										"label": "Job type (e.g. Full replacement)",
+										"type": "string"
+									},
+									{
+										"slug": "stars",
+										"label": "Stars (1 to 5)",
+										"type": "integer",
+										"defaultValue": 5,
+										"validation": {
+											"min": 1,
+											"max": 5
+										}
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#services)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "roof_areas",
+			"label": "Service areas",
+			"description": "A list of towns served, with a photo or map image",
+			"icon": "map-pin",
+			"category": "Roofing site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "body",
+							"label": "Body",
+							"type": "text"
+						},
+						{
+							"slug": "areas",
+							"label": "Areas (one per line)",
+							"type": "text",
+							"required": true
+						},
+						{
+							"slug": "image",
+							"label": "Photo or map image",
+							"type": "image"
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#services)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "roof_faq",
+			"label": "FAQ",
+			"description": "Questions and answers in an accordion",
+			"icon": "question",
+			"category": "Roofing site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "intro",
+							"label": "Intro",
+							"type": "text"
+						},
+						{
+							"slug": "items",
+							"label": "Questions",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 14,
+								"subFields": [
+									{
+										"slug": "question",
+										"label": "Question",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "answer",
+										"label": "Answer (leave a blank line between paragraphs)",
+										"type": "text",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#services)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "roof_cta",
+			"label": "Call to action",
+			"description": "A copper banner with a headline, buttons and the phone number",
+			"icon": "cursor-click",
+			"category": "Roofing site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "body",
+							"label": "Body",
+							"type": "text"
+						},
+						{
+							"slug": "primary_cta_label",
+							"label": "Button text",
+							"type": "string"
+						},
+						{
+							"slug": "primary_cta_url",
+							"label": "Button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "show_phone",
+							"label": "Show the phone number",
+							"type": "boolean",
+							"defaultValue": true
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#services)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "roof_quote_form",
+			"label": "Quote request form",
+			"description": "A lead form for free inspections or estimates",
+			"icon": "envelope",
+			"category": "Roofing site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "body",
+							"label": "Text beside the form",
+							"type": "text"
+						},
+						{
+							"slug": "service_options",
+							"label": "Service choices (one per line)",
+							"type": "text"
+						},
+						{
+							"slug": "submit_label",
+							"label": "Button text",
+							"type": "string",
+							"defaultValue": "Request my free inspection"
+						},
+						{
+							"slug": "form_action",
+							"label": "Form endpoint URL (Formspree, Web3Forms, Basin, etc.). Leave empty to send by email.",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|https://.+)$"
+							}
+						},
+						{
+							"slug": "success_note",
+							"label": "Note under the button",
+							"type": "string"
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#services)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "roof_text",
+			"label": "Text",
+			"description": "Rich text for policies, warranties and longer write-ups",
+			"icon": "article",
+			"category": "Roofing site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "body",
+							"label": "Body",
+							"type": "portableText",
+							"required": true
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#services)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		}
+	],
+	"collections": [
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"roof_hero",
+							"roof_stats",
+							"roof_services",
+							"roof_split",
+							"roof_process",
+							"roof_projects",
+							"roof_reviews",
+							"roof_areas",
+							"roof_faq",
+							"roof_cta",
+							"roof_quote_form",
+							"roof_text"
+						],
+						"maxItems": 24
+					}
+				}
+			]
+		},
+		{
+			"slug": "projects",
+			"label": "Projects",
+			"labelSingular": "Project",
+			"urlPattern": "/projects/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"seo",
+				"search"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Main photo",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "service",
+					"label": "Service",
+					"type": "select",
+					"required": true,
+					"validation": {
+						"options": [
+							"Roof replacement",
+							"Roof repair",
+							"Metal roofing",
+							"Storm damage",
+							"Gutters & trim"
+						]
+					}
+				},
+				{
+					"slug": "location",
+					"label": "Neighborhood or city",
+					"type": "string"
+				},
+				{
+					"slug": "completed_on",
+					"label": "Completed on",
+					"type": "datetime"
+				},
+				{
+					"slug": "material",
+					"label": "Material",
+					"type": "string"
+				},
+				{
+					"slug": "duration",
+					"label": "Time on site (e.g. 2 days)",
+					"type": "string"
+				},
+				{
+					"slug": "summary",
+					"label": "Summary (shown on cards)",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "scope",
+					"label": "Scope of work (one item per line)",
+					"type": "text"
+				},
+				{
+					"slug": "content",
+					"label": "Write-up",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "gallery",
+					"label": "More photos",
+					"type": "repeater",
+					"required": false,
+					"validation": {
+						"minItems": 0,
+						"maxItems": 12,
+						"subFields": [
+							{
+								"slug": "image",
+								"label": "Photo",
+								"type": "image",
+								"required": true
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"slug": "business",
+			"label": "Business info",
+			"labelSingular": "Business info",
+			"supports": [
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Business name",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "phone",
+					"label": "Phone number",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "emergency_label",
+					"label": "Phone label (e.g. 24/7 storm line)",
+					"type": "string"
+				},
+				{
+					"slug": "email",
+					"label": "Email",
+					"type": "string"
+				},
+				{
+					"slug": "address",
+					"label": "Address",
+					"type": "text"
+				},
+				{
+					"slug": "hours",
+					"label": "Hours",
+					"type": "string"
+				},
+				{
+					"slug": "license",
+					"label": "License or certification line",
+					"type": "string"
+				},
+				{
+					"slug": "service_areas",
+					"label": "Service areas for the footer (one per line)",
+					"type": "text"
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Services",
+					"url": "/services"
+				},
+				{
+					"type": "custom",
+					"label": "Projects",
+					"url": "/projects"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/about"
+				},
+				{
+					"type": "custom",
+					"label": "Reviews",
+					"url": "/#reviews"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact"
+				},
+				{
+					"type": "custom",
+					"label": "Free inspection",
+					"url": "/contact",
+					"cssClasses": "button"
+				}
+			]
+		},
+		{
+			"name": "footer_services",
+			"label": "Services",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Roof replacement",
+					"url": "/services"
+				},
+				{
+					"type": "custom",
+					"label": "Leak repair",
+					"url": "/services"
+				},
+				{
+					"type": "custom",
+					"label": "Metal roofing",
+					"url": "/services#metal"
+				},
+				{
+					"type": "custom",
+					"label": "Storm damage",
+					"url": "/services#storm"
+				},
+				{
+					"type": "custom",
+					"label": "Gutters",
+					"url": "/services#gutters"
+				}
+			]
+		},
+		{
+			"name": "footer_company",
+			"label": "Company",
+			"items": [
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/about"
+				},
+				{
+					"type": "custom",
+					"label": "Projects",
+					"url": "/projects"
+				},
+				{
+					"type": "custom",
+					"label": "Warranty",
+					"url": "/warranty"
+				},
+				{
+					"type": "custom",
+					"label": "FAQ",
+					"url": "/#faq"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact"
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "home",
+				"slug": "home",
+				"status": "published",
+				"data": {
+					"title": "Home",
+					"content": [
+						{
+							"_type": "roof_hero",
+							"_version": 1,
+							"_key": "hero",
+							"eyebrow": "Charlotte roofers since 2009",
+							"headline": "Roofs built to outlast the storm.",
+							"subheadline": "Replacement, repair and standing-seam metal across the Charlotte metro, with a written estimate after one free inspection.",
+							"primary_cta_label": "Book a free inspection",
+							"primary_cta_url": "/contact",
+							"secondary_cta_label": "See our work",
+							"secondary_cta_url": "/projects",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1635424709961-f3a150459ad4?w=2400&h=1500&fit=crop&q=80&fm=jpg",
+									"alt": "Two roofers in safety harnesses nailing down dark asphalt shingles",
+									"filename": "slate-copper-hero.jpg"
+								}
+							},
+							"badges": "GAF Master Elite contractor\n10-year workmanship warranty\nLicensed & insured in NC and SC",
+							"show_phone": true,
+							"compact": false
+						},
+						{
+							"_type": "roof_stats",
+							"_version": 1,
+							"_key": "stats",
+							"dark": true,
+							"stats": [
+								{
+									"value": "2,400+",
+									"label": "Roofs replaced since 2009"
+								},
+								{
+									"value": "4.9★",
+									"label": "Average across 312 Google reviews"
+								},
+								{
+									"value": "1–2 days",
+									"label": "Typical replacement, start to finish"
+								},
+								{
+									"value": "10 yr",
+									"label": "Workmanship warranty on every roof"
+								}
+							]
+						},
+						{
+							"_type": "roof_services",
+							"_version": 1,
+							"_key": "services",
+							"anchor_id": "services",
+							"eyebrow": "What we do",
+							"headline": "Everything over your head, and the gutters below it.",
+							"intro": "One crew, one point of contact, from the first inspection to the final magnet sweep.",
+							"services": [
+								{
+									"icon": "shingles",
+									"title": "Roof replacement",
+									"description": "Tear-off to the deck, new underlayment, ice and water shield in the valleys, and architectural shingles from GAF or Owens Corning. Most homes are done in a day or two.",
+									"link_label": "See replacements",
+									"link_url": "/projects"
+								},
+								{
+									"icon": "repair",
+									"title": "Leak and roof repair",
+									"description": "Flashing, pipe boots, missing shingles and chimney leaks. We find where the water actually gets in, fix that, and photograph it so you can see the repair.",
+									"link_label": "Book a repair",
+									"link_url": "/contact"
+								},
+								{
+									"icon": "metal",
+									"title": "Standing-seam metal",
+									"description": "Concealed-fastener metal roofs in 24-gauge steel, rolled on site to the length of your roof. Built to last 50 years and shed snow and pine needles alike.",
+									"link_label": "Metal roofing",
+									"link_url": "/services#metal"
+								},
+								{
+									"icon": "storm",
+									"title": "Storm and hail damage",
+									"description": "Free storm inspections with a photo report you can send straight to your insurer. We meet the adjuster on your roof so nothing gets missed.",
+									"link_label": "Storm help",
+									"link_url": "/services#storm"
+								},
+								{
+									"icon": "gutters",
+									"title": "Gutters and trim",
+									"description": "Six-inch seamless aluminum gutters, rebuilt fascia and soffit, and leaf guards that actually keep the gutters clear.",
+									"link_label": "Gutters",
+									"link_url": "/services#gutters"
+								},
+								{
+									"icon": "inspection",
+									"title": "Inspections",
+									"description": "A 21-point inspection for buyers, sellers and anyone who hasn't been up there in a while. You get a written report with photos within 48 hours.",
+									"link_label": "Book an inspection",
+									"link_url": "/contact"
+								}
+							]
+						},
+						{
+							"_type": "roof_split",
+							"_version": 1,
+							"_key": "why",
+							"eyebrow": "Why homeowners call us",
+							"headline": "We show you the roof before we sell you one.",
+							"body": "Every inspection ends with a photo report of what we found up there, good and bad. If a $300 repair buys you five more years, that's what we'll recommend.",
+							"points": "Photo report on every inspection\nWritten, line-item estimates\nOwner on site for every replacement\nMagnet sweep for nails before we leave",
+							"cta_label": "How a job works",
+							"cta_url": "/about#process",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1716175005414-cc86be72ed82?w=1200&h=1500&fit=crop&q=80&fm=jpg",
+									"alt": "Colonial house with a new dark shingle roof, dormers and a brick chimney",
+									"filename": "slate-copper-colonial.jpg"
+								}
+							},
+							"image_note": "Myers Park · full replacement, 2026"
+						},
+						{
+							"_type": "roof_projects",
+							"_version": 1,
+							"_key": "projects",
+							"eyebrow": "Recent work",
+							"headline": "Roofs we finished this year.",
+							"count": 3,
+							"cta_label": "All projects",
+							"cta_url": "/projects"
+						},
+						{
+							"_type": "roof_reviews",
+							"_version": 1,
+							"_key": "reviews",
+							"anchor_id": "reviews",
+							"eyebrow": "Reviews",
+							"headline": "What the neighbors say.",
+							"rating": "4.9",
+							"rating_note": "from 312 Google reviews",
+							"reviews": [
+								{
+									"quote": "They found the leak two other companies missed. A rusted pipe boot, $240, done the same afternoon, with photos of before and after. No upsell at all.",
+									"author": "Dana Whitfield",
+									"location": "Plaza Midwood",
+									"job": "Leak repair",
+									"stars": 5
+								},
+								{
+									"quote": "Crew showed up at 7, the old roof was in the dumpster by lunch, and the magnet sweep found nails I didn't know were in my yard. The new roof looks great.",
+									"author": "Marcus Lee",
+									"location": "Matthews",
+									"job": "Full replacement",
+									"stars": 5
+								},
+								{
+									"quote": "After the May hail they met our adjuster on the roof and walked him through every bruise. Insurance covered the whole replacement.",
+									"author": "Priya & Tom Hale",
+									"location": "Huntersville",
+									"job": "Storm claim",
+									"stars": 5
+								}
+							]
+						},
+						{
+							"_type": "roof_areas",
+							"_version": 1,
+							"_key": "areas",
+							"eyebrow": "Service area",
+							"headline": "Across the Charlotte metro, both sides of the state line.",
+							"body": "If you're within about 40 minutes of uptown, we can usually be on your roof this week.",
+							"areas": "Charlotte\nMatthews\nMint Hill\nHuntersville\nCornelius\nDavidson\nConcord\nMooresville\nGastonia\nFort Mill, SC\nRock Hill, SC\nIndian Land, SC",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1506092309076-af15fb0051e3?w=1400&h=1050&fit=crop&q=80&fm=jpg",
+									"alt": "Aerial view of a neighborhood of houses with brown roofs",
+									"filename": "slate-copper-aerial.jpg"
+								}
+							}
+						},
+						{
+							"_type": "roof_faq",
+							"_version": 1,
+							"_key": "faq",
+							"anchor_id": "faq",
+							"eyebrow": "FAQ",
+							"headline": "Straight answers.",
+							"intro": "Still wondering about something? Call the office and you'll talk to a roofer, not a call center.",
+							"items": [
+								{
+									"question": "How do I know if I need a repair or a full replacement?",
+									"answer": "Most roofs under 15 years old can be repaired. We'll tell you plainly which one you need, show you photos of what we found, and give you a price for both when it's close."
+								},
+								{
+									"question": "How long does a replacement take?",
+									"answer": "One to two days for most homes. Steep roofs, two layers of old shingles or rotten decking can add a day. We'll tell you before we start."
+								},
+								{
+									"question": "Will you work with my insurance company?",
+									"answer": "Yes. We document storm damage with dated photos, write the estimate in the format adjusters use, and meet the adjuster on your roof."
+								},
+								{
+									"question": "What warranty do I get?",
+									"answer": "Every replacement includes the manufacturer's material warranty plus our own 10-year workmanship warranty. Certified installs can carry up to 50 years on materials."
+								},
+								{
+									"question": "Do you offer financing?",
+									"answer": "Yes, with 12 months same-as-cash and longer terms through our lending partner. Ask for the details when you book the inspection."
+								}
+							]
+						},
+						{
+							"_type": "roof_cta",
+							"_version": 1,
+							"_key": "cta",
+							"headline": "Got a leak, or just a bad feeling about that roof?",
+							"body": "Free inspection, photo report within 48 hours, no pressure.",
+							"primary_cta_label": "Book a free inspection",
+							"primary_cta_url": "/contact",
+							"show_phone": true
+						}
+					]
+				}
+			},
+			{
+				"id": "services",
+				"slug": "services",
+				"status": "published",
+				"data": {
+					"title": "Services",
+					"content": [
+						{
+							"_type": "roof_hero",
+							"_version": 1,
+							"_key": "hero",
+							"eyebrow": "Services",
+							"headline": "Roofing, done the long-lasting way.",
+							"subheadline": "Shingle and metal roofs, repairs, storm claims and gutters, all from one licensed crew.",
+							"primary_cta_label": "Get a free estimate",
+							"primary_cta_url": "/contact",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?w=2400&h=1200&fit=crop&q=80&fm=jpg",
+									"alt": "Roofer working on a new clay tile roof behind scaffolding",
+									"filename": "slate-copper-tile.jpg"
+								}
+							},
+							"show_phone": false,
+							"compact": true
+						},
+						{
+							"_type": "roof_services",
+							"_version": 1,
+							"_key": "services",
+							"eyebrow": "All services",
+							"headline": "Pick the job. We'll handle the rest.",
+							"services": [
+								{
+									"icon": "shingles",
+									"title": "Roof replacement",
+									"description": "Tear-off to the deck, new underlayment, ice and water shield in the valleys, and architectural shingles from GAF or Owens Corning. Most homes are done in a day or two.",
+									"link_label": "See replacements",
+									"link_url": "/projects"
+								},
+								{
+									"icon": "repair",
+									"title": "Leak and roof repair",
+									"description": "Flashing, pipe boots, missing shingles and chimney leaks. We find where the water actually gets in, fix that, and photograph it so you can see the repair.",
+									"link_label": "Book a repair",
+									"link_url": "/contact"
+								},
+								{
+									"icon": "metal",
+									"title": "Standing-seam metal",
+									"description": "Concealed-fastener metal roofs in 24-gauge steel, rolled on site to the length of your roof. Built to last 50 years and shed snow and pine needles alike.",
+									"link_label": "Metal roofing",
+									"link_url": "/services#metal"
+								},
+								{
+									"icon": "storm",
+									"title": "Storm and hail damage",
+									"description": "Free storm inspections with a photo report you can send straight to your insurer. We meet the adjuster on your roof so nothing gets missed.",
+									"link_label": "Storm help",
+									"link_url": "/services#storm"
+								},
+								{
+									"icon": "gutters",
+									"title": "Gutters and trim",
+									"description": "Six-inch seamless aluminum gutters, rebuilt fascia and soffit, and leaf guards that actually keep the gutters clear.",
+									"link_label": "Gutters",
+									"link_url": "/services#gutters"
+								},
+								{
+									"icon": "inspection",
+									"title": "Inspections",
+									"description": "A 21-point inspection for buyers, sellers and anyone who hasn't been up there in a while. You get a written report with photos within 48 hours.",
+									"link_label": "Book an inspection",
+									"link_url": "/contact"
+								}
+							]
+						},
+						{
+							"_type": "roof_split",
+							"_version": 1,
+							"_key": "metal",
+							"anchor_id": "metal",
+							"eyebrow": "Metal roofing",
+							"headline": "Standing-seam metal, rolled on your driveway.",
+							"body": "We roll every panel on site to the exact length of your roof, so there are no seams from eave to ridge. Concealed clips let the panels move with the heat, and there are no exposed screws to back out.",
+							"points": "24-gauge Galvalume steel, 20+ Kynar colors\nConcealed fasteners, no screws through the panel\nRated for 140 mph winds\n50-year paint and material warranty",
+							"cta_label": "Ask about metal",
+							"cta_url": "/contact",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1654954878521-0d8530e8c347?w=1200&h=1500&fit=crop&q=80&fm=jpg",
+									"alt": "White house with a dark standing-seam metal roof",
+									"filename": "slate-copper-metal.jpg"
+								}
+							},
+							"image_note": "Davidson · standing seam, Charcoal"
+						},
+						{
+							"_type": "roof_split",
+							"_version": 1,
+							"_key": "storm",
+							"anchor_id": "storm",
+							"eyebrow": "Storm damage",
+							"headline": "Hail last night? We'll be up there today.",
+							"body": "We document every hit with dated photos, write the estimate in Xactimate the way adjusters expect, and meet your adjuster on the roof.",
+							"points": "Same-day tarping for active leaks\nDated photo report for your insurer\nWe meet the adjuster on site",
+							"cta_label": "Call the storm line",
+							"cta_url": "tel:+17045550148",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1707897283689-395e418e4f19?w=1200&h=1500&fit=crop&q=80&fm=jpg",
+									"alt": "Concrete tile roof around a chimney during a leak repair",
+									"filename": "slate-copper-repair.jpg"
+								}
+							},
+							"image_first": true,
+							"image_note": "Huntersville · hail repair"
+						},
+						{
+							"_type": "roof_split",
+							"_version": 1,
+							"_key": "gutters",
+							"anchor_id": "gutters",
+							"eyebrow": "Gutters and trim",
+							"headline": "Water off the roof, away from the house.",
+							"body": "Seamless six-inch gutters formed on site, oversized downspouts, and rebuilt fascia wherever the old gutters let the wood rot.",
+							"points": "Seamless aluminum in 25 colors\nFascia and soffit repair\nLeaf guards that don't clog",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1635958854453-214b7af60fb5?w=1200&h=1500&fit=crop&q=80&fm=jpg",
+									"alt": "Shingle roof edge with painted fascia and rafter tails against the sky",
+									"filename": "slate-copper-eave.jpg"
+								}
+							},
+							"image_note": "Concord · fascia and gutter rebuild"
+						},
+						{
+							"_type": "roof_cta",
+							"_version": 1,
+							"_key": "cta",
+							"headline": "Not sure which one you need?",
+							"body": "That's what the free inspection is for.",
+							"primary_cta_label": "Book a free inspection",
+							"primary_cta_url": "/contact",
+							"show_phone": true
+						}
+					]
+				}
+			},
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "About",
+					"content": [
+						{
+							"_type": "roof_hero",
+							"_version": 1,
+							"_key": "hero",
+							"eyebrow": "About us",
+							"headline": "A family roofing company, two generations in.",
+							"subheadline": "Started by Ray Calloway with one truck in 2009. Run today by Ray and his daughter Jen, with crews who have been with us for years.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1723024910180-8d35493db2cc?w=2400&h=1200&fit=crop&q=80&fm=jpg",
+									"alt": "Close-up of an old slate roof with mixed copper and grey tiles",
+									"filename": "slate-copper-slate.jpg"
+								}
+							},
+							"show_phone": false,
+							"compact": true
+						},
+						{
+							"_type": "roof_stats",
+							"_version": 1,
+							"_key": "stats",
+							"dark": false,
+							"stats": [
+								{
+									"value": "17 yrs",
+									"label": "In business"
+								},
+								{
+									"value": "28",
+									"label": "People on the payroll, no day labor"
+								},
+								{
+									"value": "0",
+									"label": "Subcontracted roofs"
+								}
+							]
+						},
+						{
+							"_type": "roof_process",
+							"_version": 1,
+							"_key": "process",
+							"anchor_id": "process",
+							"eyebrow": "How a job works",
+							"headline": "Five steps, no surprises.",
+							"steps": [
+								{
+									"title": "Free inspection",
+									"description": "We go up, check 21 points, and photograph everything we find.",
+									"duration": "45 minutes"
+								},
+								{
+									"title": "Photo report and estimate",
+									"description": "A written, line-item estimate with photos, usually with a repair option too.",
+									"duration": "Within 48 hours"
+								},
+								{
+									"title": "Schedule and materials",
+									"description": "Pick your shingle or metal color. Materials arrive the day before the crew.",
+									"duration": "1–3 weeks out"
+								},
+								{
+									"title": "Install day",
+									"description": "Tarps over the landscaping, tear-off, decking checks, new roof, cleanup and magnet sweep.",
+									"duration": "1–2 days"
+								},
+								{
+									"title": "Final walkthrough",
+									"description": "We walk the job with you, hand over the warranty paperwork and photos of the finished roof.",
+									"duration": "Same day"
+								}
+							]
+						},
+						{
+							"_type": "roof_split",
+							"_version": 1,
+							"_key": "crew",
+							"eyebrow": "Our crews",
+							"headline": "The people on your roof work for us.",
+							"body": "Every installer is a W-2 employee, trained and certified by the manufacturer, and covered by our workers' comp. A Slate & Copper foreman is on site for every job.",
+							"points": "Manufacturer-certified installers\nFull liability and workers' comp\nOSHA safety training for every crew",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?w=1200&h=1500&fit=crop&q=80&fm=jpg",
+									"alt": "Roofer working on a new clay tile roof behind scaffolding",
+									"filename": "slate-copper-tile.jpg"
+								}
+							},
+							"image_note": "Fort Mill · clay tile restoration"
+						},
+						{
+							"_type": "roof_cta",
+							"_version": 1,
+							"_key": "cta",
+							"headline": "Meet us on your roof.",
+							"primary_cta_label": "Book a free inspection",
+							"primary_cta_url": "/contact",
+							"show_phone": true
+						}
+					]
+				}
+			},
+			{
+				"id": "contact",
+				"slug": "contact",
+				"status": "published",
+				"data": {
+					"title": "Contact",
+					"content": [
+						{
+							"_type": "roof_quote_form",
+							"_version": 1,
+							"_key": "form",
+							"eyebrow": "Free inspection",
+							"headline": "Tell us about your roof.",
+							"body": "Fill this in and we'll call within one business day to set a time. For an active leak, call the storm line instead and we'll get a tarp on it today.",
+							"service_options": "Free roof inspection\nLeak or roof repair\nRoof replacement\nMetal roofing\nStorm or hail damage\nGutters and trim",
+							"submit_label": "Request my free inspection",
+							"form_action": "",
+							"success_note": "No spam, no sales calls. One call to schedule, that's it."
+						},
+						{
+							"_type": "roof_areas",
+							"_version": 1,
+							"_key": "areas",
+							"eyebrow": "Where we work",
+							"headline": "Within about 40 minutes of uptown.",
+							"areas": "Charlotte\nMatthews\nMint Hill\nHuntersville\nCornelius\nDavidson\nConcord\nMooresville\nGastonia\nFort Mill, SC\nRock Hill, SC\nIndian Land, SC",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1506092309076-af15fb0051e3?w=1400&h=1050&fit=crop&q=80&fm=jpg",
+									"alt": "Aerial view of a neighborhood of houses with brown roofs",
+									"filename": "slate-copper-aerial.jpg"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "warranty",
+				"slug": "warranty",
+				"status": "published",
+				"data": {
+					"title": "Warranty",
+					"content": [
+						{
+							"_type": "roof_text",
+							"_version": 1,
+							"_key": "text",
+							"eyebrow": "Warranty",
+							"headline": "Our 10-year workmanship warranty",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "b0",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s0",
+											"text": "Every roof we install comes with two warranties: the manufacturer's warranty on the materials, and our own 10-year warranty on the installation.",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "b1",
+									"style": "h2",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s1",
+											"text": "What's covered",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "b2",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s2",
+											"text": "Leaks caused by how we installed the roof, including flashing, valleys, pipe boots and ridge vents. If it's our workmanship, we fix it at no cost.",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "b3",
+									"style": "h2",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s3",
+											"text": "What isn't",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "b4",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s4",
+											"text": "Damage from storms, falling trees, foot traffic from other trades, or changes made to the roof by someone else after we finished.",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "b5",
+									"style": "h2",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s5",
+											"text": "How to make a claim",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "b6",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s6",
+											"text": "Call the office or send us an email with your address and a photo if you can. We'll be out within three business days, or the same day for an active leak.",
+											"marks": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"projects": [
+			{
+				"id": "myers-park-replacement",
+				"slug": "myers-park-replacement",
+				"status": "published",
+				"data": {
+					"title": "Full replacement on a Myers Park colonial",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1716175005414-cc86be72ed82?w=1600&h=1100&fit=crop&q=80&fm=jpg",
+							"alt": "Colonial house with a new dark shingle roof, dormers and a brick chimney",
+							"filename": "slate-copper-colonial.jpg"
+						}
+					},
+					"service": "Roof replacement",
+					"location": "Myers Park, Charlotte",
+					"completed_on": "2026-09-18T12:00:00.000Z",
+					"material": "GAF Timberline HDZ, Charcoal",
+					"duration": "2 days",
+					"summary": "Two layers of 1990s shingles off, 14 sheets of rotted decking replaced, and a new architectural shingle roof with copper valleys.",
+					"scope": "Tear-off of two shingle layers\nReplaced 14 sheets of decking\nIce and water shield in all valleys\nNew copper chimney flashing\nRidge vent and new pipe boots",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "The homeowners called us after noticing water stains on an upstairs ceiling. Our inspection showed the problem went further than the stain suggested, so we walked them through the photos and priced both a repair and a full solution.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "The crew had the site tarped and protected before the first shingle came off, and the yard was swept with magnets before we left each day.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"gallery": []
+				}
+			},
+			{
+				"id": "davidson-standing-seam",
+				"slug": "davidson-standing-seam",
+				"status": "published",
+				"data": {
+					"title": "Standing-seam metal on a Davidson modern",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1654954878521-0d8530e8c347?w=1600&h=1100&fit=crop&q=80&fm=jpg",
+							"alt": "White house with a dark standing-seam metal roof",
+							"filename": "slate-copper-metal.jpg"
+						}
+					},
+					"service": "Metal roofing",
+					"location": "Davidson",
+					"completed_on": "2026-08-22T12:00:00.000Z",
+					"material": "24-ga standing seam, Charcoal Gray",
+					"duration": "4 days",
+					"summary": "A low-slope modern home that kept leaking at the shingle transitions. Now one continuous metal roof with no exposed fasteners.",
+					"scope": "Panels rolled on site, eave to ridge\nHigh-temp synthetic underlayment\nCustom-bent rake and eave trim\nSnow guards over the entry",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "The homeowners called us after noticing water stains on an upstairs ceiling. Our inspection showed the problem went further than the stain suggested, so we walked them through the photos and priced both a repair and a full solution.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "The crew had the site tarped and protected before the first shingle came off, and the yard was swept with magnets before we left each day.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"gallery": []
+				}
+			},
+			{
+				"id": "huntersville-hail-repair",
+				"slug": "huntersville-hail-repair",
+				"status": "published",
+				"data": {
+					"title": "Hail claim and leak repair in Huntersville",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1707897283689-395e418e4f19?w=1600&h=1100&fit=crop&q=80&fm=jpg",
+							"alt": "Concrete tile roof around a chimney during a leak repair",
+							"filename": "slate-copper-repair.jpg"
+						}
+					},
+					"service": "Storm damage",
+					"location": "Huntersville",
+					"completed_on": "2026-06-10T12:00:00.000Z",
+					"material": "Concrete tile, matched",
+					"duration": "1 day",
+					"summary": "After the May hailstorm we documented 40+ cracked tiles, met the adjuster, and had the claim approved in full.",
+					"scope": "Dated photo report for the insurer\nMet the adjuster on site\nReplaced 46 cracked tiles\nResealed chimney cricket",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "The homeowners called us after noticing water stains on an upstairs ceiling. Our inspection showed the problem went further than the stain suggested, so we walked them through the photos and priced both a repair and a full solution.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "The crew had the site tarped and protected before the first shingle came off, and the yard was swept with magnets before we left each day.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"gallery": []
+				}
+			},
+			{
+				"id": "fort-mill-tile-restoration",
+				"slug": "fort-mill-tile-restoration",
+				"status": "published",
+				"data": {
+					"title": "Clay tile restoration in Fort Mill",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?w=1600&h=1100&fit=crop&q=80&fm=jpg",
+							"alt": "Roofer working on a new clay tile roof behind scaffolding",
+							"filename": "slate-copper-tile.jpg"
+						}
+					},
+					"service": "Roof replacement",
+					"location": "Fort Mill, SC",
+					"completed_on": "2026-05-14T12:00:00.000Z",
+					"material": "Clay tile, Terracotta",
+					"duration": "6 days",
+					"summary": "We lifted and reset every tile on this roof, replaced the failed underlayment, and saved over 80% of the original clay tile.",
+					"scope": "Lifted and stacked original tiles\nNew double-layer underlayment\nReset tiles with new hurricane clips\nReplaced 18% with matched tile",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "The homeowners called us after noticing water stains on an upstairs ceiling. Our inspection showed the problem went further than the stain suggested, so we walked them through the photos and priced both a repair and a full solution.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "The crew had the site tarped and protected before the first shingle came off, and the yard was swept with magnets before we left each day.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"gallery": []
+				}
+			},
+			{
+				"id": "concord-gutter-fascia",
+				"slug": "concord-gutter-fascia",
+				"status": "published",
+				"data": {
+					"title": "Gutter and fascia rebuild in Concord",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1635958854453-214b7af60fb5?w=1600&h=1100&fit=crop&q=80&fm=jpg",
+							"alt": "Shingle roof edge with painted fascia and rafter tails against the sky",
+							"filename": "slate-copper-eave.jpg"
+						}
+					},
+					"service": "Gutters & trim",
+					"location": "Concord",
+					"completed_on": "2026-04-09T12:00:00.000Z",
+					"material": "6\" seamless aluminum, White",
+					"duration": "1 day",
+					"summary": "The old gutters had been overflowing for years and rotted the fascia behind them. New wood, new metal, and the water goes where it should.",
+					"scope": "Replaced 120 ft of fascia board\nNew 6\" seamless gutters\nOversized 3x4 downspouts\nMesh leaf guards",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "The homeowners called us after noticing water stains on an upstairs ceiling. Our inspection showed the problem went further than the stain suggested, so we walked them through the photos and priced both a repair and a full solution.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "The crew had the site tarped and protected before the first shingle came off, and the yard was swept with magnets before we left each day.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"gallery": []
+				}
+			},
+			{
+				"id": "dilworth-slate-repair",
+				"slug": "dilworth-slate-repair",
+				"status": "published",
+				"data": {
+					"title": "Slate repair on a 1920s Dilworth bungalow",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1723024910180-8d35493db2cc?w=1600&h=1100&fit=crop&q=80&fm=jpg",
+							"alt": "Close-up of an old slate roof with mixed copper and grey tiles",
+							"filename": "slate-copper-slate.jpg"
+						}
+					},
+					"service": "Roof repair",
+					"location": "Dilworth, Charlotte",
+					"completed_on": "2026-03-20T12:00:00.000Z",
+					"material": "Reclaimed slate",
+					"duration": "2 days",
+					"summary": "A century-old slate roof with a few dozen slipped and broken slates. We matched them with reclaimed slate and kept the roof original.",
+					"scope": "Replaced 32 broken slates with reclaimed slate\nCopper slate hooks, no nails through the face\nNew copper step flashing at the dormer",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "The homeowners called us after noticing water stains on an upstairs ceiling. Our inspection showed the problem went further than the stain suggested, so we walked them through the photos and priced both a repair and a full solution.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "The crew had the site tarped and protected before the first shingle came off, and the yard was swept with magnets before we left each day.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"gallery": []
+				}
+			}
+		],
+		"business": [
+			{
+				"id": "main",
+				"slug": "main",
+				"status": "published",
+				"data": {
+					"title": "Slate & Copper Roofing",
+					"phone": "(704) 555-0148",
+					"emergency_label": "24/7 storm & leak line",
+					"email": "office@slateandcopper.example",
+					"address": "2140 Freedom Dr, Suite 4\nCharlotte, NC 28208",
+					"hours": "Mon–Sat, 7am–6pm",
+					"license": "Licensed NC & SC roofing contractor · fully insured",
+					"service_areas": "Charlotte\nMatthews\nHuntersville\nDavidson\nConcord\nFort Mill, SC"
+				}
+			}
+		]
+	}
+}

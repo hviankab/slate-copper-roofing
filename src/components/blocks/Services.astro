@@ -1,0 +1,159 @@
+---
+import { Icon } from "astro-iconset/components";
+import { sanitizeHref } from "emdash";
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageContentBlock } from "../../../emdash-env";
+import { pad } from "../../utils/text";
+
+type ServicesBlock = Extract<PageContentBlock, { _type: "roof_services" }>;
+type Props = BlockComponentProps<ServicesBlock>;
+
+const { value } = Astro.props;
+const { anchor_id, eyebrow, headline, intro, services } = value;
+
+const iconMap: Record<string, string> = {
+	shingles: "ph:house-line",
+	metal: "ph:stack",
+	repair: "ph:hammer",
+	storm: "ph:cloud-lightning",
+	gutters: "ph:drop",
+	inspection: "ph:magnifying-glass",
+	skylight: "ph:sun-horizon",
+	ventilation: "ph:wind",
+	commercial: "ph:buildings",
+	warranty: "ph:seal-check",
+};
+---
+
+<section id={anchor_id || undefined} class="section">
+	<div class="container">
+		<header class="section-head">
+			<div class="section-head__title">
+				{eyebrow && <p class="label">{eyebrow}</p>}
+				<h2 class="display h2">{headline}</h2>
+			</div>
+			{intro && <p class="lead">{intro}</p>}
+		</header>
+		<ul class="services" role="list">
+			{
+				services.map((service, index) => {
+					const url = service.link_url ? sanitizeHref(service.link_url) : undefined;
+					return (
+						<li class="service">
+							<div class="service__top">
+								<span class="service__num">{pad(index + 1)}</span>
+								<span class="service__icon" aria-hidden="true">
+									<Icon name={iconMap[service.icon] ?? "ph:house-line"} />
+								</span>
+							</div>
+							<h3 class="h3">{service.title}</h3>
+							<p class="service__text">{service.description}</p>
+							{url && service.link_label && (
+								<a href={url} class="text-link service__link">
+									{service.link_label}
+									<Icon name="ph:arrow-up-right" aria-hidden="true" />
+								</a>
+							)}
+						</li>
+					);
+				})
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.services {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		border-top: 1px solid var(--color-border-strong);
+		border-left: 1px solid var(--color-border-strong);
+	}
+
+	.service {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		padding: 32px 32px 36px;
+		border-right: 1px solid var(--color-border-strong);
+		border-bottom: 1px solid var(--color-border-strong);
+		background: var(--color-surface);
+		transition: background-color 200ms var(--ease-out);
+	}
+
+	.service::after {
+		content: "";
+		position: absolute;
+		left: -1px;
+		right: -1px;
+		bottom: -1px;
+		height: 4px;
+		background: var(--color-copper);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 260ms var(--ease-out);
+	}
+
+	.service:hover {
+		background: #fff;
+	}
+
+	.service:hover::after {
+		transform: scaleX(1);
+	}
+
+	.service__top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 18px;
+	}
+
+	.service__num {
+		font-family: var(--font-mono);
+		font-size: 13px;
+		letter-spacing: 0.1em;
+		color: var(--color-muted);
+	}
+
+	.service__icon {
+		display: grid;
+		place-items: center;
+		width: 52px;
+		height: 52px;
+		background: var(--color-copper-pale);
+		color: var(--color-copper-deep);
+	}
+
+	.service__icon :global(svg) {
+		width: 26px;
+		height: 26px;
+	}
+
+	.service__text {
+		color: var(--color-text-secondary);
+		font-size: 16px;
+	}
+
+	.service__link {
+		margin-top: auto;
+		align-self: flex-start;
+		padding-top: 4px;
+	}
+
+	@media (max-width: 960px) {
+		.services {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 620px) {
+		.services {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.service {
+			padding: 26px 22px 30px;
+		}
+	}
+</style>

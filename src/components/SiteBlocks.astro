@@ -1,0 +1,39 @@
+---
+import { Blocks, defineBlockComponents } from "emdash/ui";
+import type { PageContentBlock } from "../../emdash-env";
+import Areas from "./blocks/Areas.astro";
+import CTA from "./blocks/CTA.astro";
+import FAQ from "./blocks/FAQ.astro";
+import Hero from "./blocks/Hero.astro";
+import Process from "./blocks/Process.astro";
+import Projects from "./blocks/Projects.astro";
+import QuoteForm from "./blocks/QuoteForm.astro";
+import Reviews from "./blocks/Reviews.astro";
+import Services from "./blocks/Services.astro";
+import Split from "./blocks/Split.astro";
+import Stats from "./blocks/Stats.astro";
+import Text from "./blocks/Text.astro";
+
+interface Props {
+	value?: PageContentBlock[] | null;
+}
+
+const { value } = Astro.props;
+
+const components = defineBlockComponents<PageContentBlock>({
+	roof_hero: Hero,
+	roof_stats: Stats,
+	roof_services: Services,
+	roof_split: Split,
+	roof_process: Process,
+	roof_projects: Projects,
+	roof_reviews: Reviews,
+	roof_areas: Areas,
+	roof_faq: FAQ,
+	roof_cta: CTA,
+	roof_quote_form: QuoteForm,
+	roof_text: Text,
+});
+---
+
+<Blocks {value} {components} />

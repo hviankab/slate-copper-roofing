@@ -1,0 +1,144 @@
+---
+import { Icon } from "astro-iconset/components";
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import CTA from "../../components/blocks/CTA.astro";
+import { getProjects, SERVICE_TYPES } from "../../utils/projects";
+
+const requested = Astro.url.searchParams.get("service");
+const service = SERVICE_TYPES.find((type) => type === requested) ?? null;
+const { entries, error, cacheHint } = await getProjects({ service });
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const filterHref = (value: string | null) =>
+	value ? `/projects?service=${encodeURIComponent(value)}` : "/projects";
+---
+
+<Base
+	title={service ? `${service} projects` : "Projects"}
+	description="Recent roof replacements, repairs, metal roofs and gutter jobs around Charlotte."
+>
+	<header class="projects-head">
+		<div class="container projects-head__inner">
+			<p class="label">Our work</p>
+			<h1 class="display projects-head__title">Projects</h1>
+			<p class="lead">Real roofs, real addresses. Every job here was finished by our own crews.</p>
+		</div>
+	</header>
+
+	<section class="section projects-page">
+		<div class="container">
+			<nav class="filters" aria-label="Filter by service">
+				<a href={filterHref(null)} aria-current={!service ? "page" : undefined}>All work</a>
+				{
+					SERVICE_TYPES.map((type) => (
+						<a href={filterHref(type)} aria-current={service === type ? "page" : undefined}>
+							{type}
+						</a>
+					))
+				}
+			</nav>
+
+			{
+				entries.length > 0 ? (
+					<ul class="projects-grid" role="list">
+						{entries.map((project) => (
+							<li>
+								<ProjectCard project={project} headingLevel="h2" />
+							</li>
+						))}
+					</ul>
+				) : (
+					<div class="projects-empty">
+						<p class="lead">No {service?.toLowerCase()} projects yet.</p>
+						<a href="/projects" class="text-link">
+							See all projects
+							<Icon name="ph:arrow-up-right" aria-hidden="true" />
+						</a>
+					</div>
+				)
+			}
+		</div>
+	</section>
+
+	<CTA
+		index={0}
+		blockKey="projects-cta"
+		value={{
+			_type: "roof_cta",
+			_version: 1,
+			_key: "projects-cta",
+			headline: "Want your roof on this page next?",
+			body: "Free inspection and a photo report within 48 hours.",
+			primary_cta_label: "Book a free inspection",
+			primary_cta_url: "/contact",
+			show_phone: true,
+		}}
+	/>
+</Base>
+
+<style>
+	.projects-head {
+		padding-block: clamp(72px, 9vw, 128px) clamp(40px, 5vw, 64px);
+		background: var(--seams), var(--color-slate-900);
+		color: var(--color-on-dark);
+	}
+
+	.projects-head__inner {
+		display: grid;
+		gap: 20px;
+		justify-items: start;
+	}
+
+	.projects-head .label {
+		color: var(--color-copper-light);
+	}
+
+	.projects-head__title {
+		font-size: var(--font-size-display);
+	}
+
+	.projects-head .lead {
+		color: var(--color-on-dark-muted);
+	}
+
+	.projects-page {
+		padding-block-start: clamp(40px, 5vw, 64px);
+	}
+
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-bottom: 40px;
+	}
+
+	.filters a {
+		padding: 10px 16px;
+		border: 1px solid var(--color-border-strong);
+		font-size: 14.5px;
+		font-weight: 500;
+		text-decoration: none;
+		transition:
+			background-color 160ms var(--ease-out),
+			color 160ms var(--ease-out);
+	}
+
+	.filters a:hover {
+		border-color: var(--color-text);
+	}
+
+	.filters a[aria-current="page"] {
+		background: var(--color-slate-900);
+		border-color: var(--color-slate-900);
+		color: var(--color-on-dark);
+	}
+
+	.projects-empty {
+		display: grid;
+		gap: 16px;
+		justify-items: start;
+		padding-block: 48px;
+	}
+</style>

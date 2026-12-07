@@ -1,0 +1,53 @@
+---
+import type { ContentEntry } from "emdash";
+import type { Page } from "../../emdash-env";
+import SiteBlocks from "./SiteBlocks.astro";
+
+interface Props {
+	page: ContentEntry<Page>;
+	/** The heading shown when the page has no blocks. Defaults to the page title. */
+	heading?: string;
+}
+
+const { page, heading } = Astro.props;
+const title = heading ?? page.data.title;
+const blocks = page.data.content ?? [];
+// Blocks that render their own h1.
+const ownHeading = new Set(["roof_hero", "roof_quote_form", "roof_text"]);
+const hasHeading = blocks.some((block) => ownHeading.has(block._type));
+---
+
+{
+	blocks.length > 0 ? (
+		<>
+			{!hasHeading && (
+				<header class="container page-header">
+					<h1 class="display h2" {...page.edit.title}>
+						{title}
+					</h1>
+				</header>
+			)}
+			<div class="page-blocks" {...page.edit.content}>
+				<SiteBlocks value={blocks} />
+			</div>
+		</>
+	) : (
+		<section class="container empty-state">
+			<h1 class="display h2">{title}</h1>
+			{Astro.locals.user && (
+				<>
+					<p class="lead">This page has no blocks yet. Add some in the editor, then publish.</p>
+					<a href={`/_emdash/admin/content/pages/${page.data.id}`} class="btn">
+						Edit page
+					</a>
+				</>
+			)}
+		</section>
+	)
+}
+
+<style>
+	.page-header {
+		padding-block: clamp(56px, 7vw, 96px) 0;
+	}
+</style>

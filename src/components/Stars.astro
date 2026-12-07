@@ -1,0 +1,18 @@
+---
+import { Icon } from "astro-iconset/components";
+
+interface Props {
+	value?: number | null;
+}
+
+const stars = Math.min(Math.max(Math.round(Astro.props.value ?? 5), 0), 5);
+---
+
+<span class="stars" role="img" aria-label={`${stars} out of 5 stars`}>
+	{
+		[1, 2, 3, 4, 5].map((n) => (
+			<Icon name={n > stars ? "ph:star" : "ph:star-fill"} class={n > stars ? "star--off" : undefined} aria-hidden="true" />
+		))
+	}
+</span>
+

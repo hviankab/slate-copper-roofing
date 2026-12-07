@@ -1,0 +1,719 @@
+---
+import { Icon } from "astro-iconset/components";
+import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import { Font } from "astro:assets";
+import { resolveSiteIdentity } from "../utils/site";
+import { getBusiness } from "../utils/business";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/theme.css";
+
+interface Props {
+	title?: string;
+	pageTitle?: string | null;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	robots?: string | null;
+	content?: { collection: string; id: string; slug?: string | null };
+}
+
+const { title, pageTitle, description, image, canonical, robots, content } = Astro.props;
+const [settingsResult, menuResult, footerServicesResult, footerCompanyResult, business] =
+	await Promise.all([
+		getSiteSettingsWithCacheHint(),
+		getMenuWithCacheHint("primary"),
+		getMenuWithCacheHint("footer_services"),
+		getMenuWithCacheHint("footer_company"),
+		getBusiness(),
+	]);
+
+if (Astro.cache?.enabled) {
+	for (const result of [settingsResult, menuResult, footerServicesResult, footerCompanyResult]) {
+		Astro.cache.set(result.cacheHint);
+	}
+	if (business.cacheHint) Astro.cache.set(business.cacheHint as never);
+}
+
+const { siteTitle, siteTagline, siteLogo, titleSeparator } = resolveSiteIdentity(
+	settingsResult.data,
+);
+const fullTitle = title
+	? title.includes(siteTitle)
+		? title
+		: `${title} ${titleSeparator} ${siteTitle}`
+	: siteTitle;
+
+const WHITESPACE = /\s+/;
+const menuItems = menuResult.data?.items ?? [];
+const isButtonItem = (item: (typeof menuItems)[number]) =>
+	item.cssClasses?.split(WHITESPACE).includes("button") ?? false;
+const navLinks = menuItems.filter((item) => !isButtonItem(item));
+const navButton = menuItems.find(isButtonItem);
+
+const footerColumns = [footerServicesResult, footerCompanyResult]
+	.map((result) => ({ heading: result.data?.label, items: result.data?.items ?? [] }))
+	.filter((column) => column.items.length > 0);
+
+// "Slate & Copper Roofing" -> wordmark "Slate & Copper" + sub-line "Roofing"
+const titleWords = siteTitle.split(" ");
+const wordmarkMain = titleWords.length > 2 ? titleWords.slice(0, -1).join(" ") : siteTitle;
+const wordmarkSub = titleWords.length > 2 ? titleWords.at(-1) : "";
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType: "website",
+	title: fullTitle,
+	pageTitle: pageTitle ?? title ?? siteTitle,
+	description: description || siteTagline || undefined,
+	canonical: canonical ?? `${Astro.url.origin}${Astro.url.pathname}`,
+	image,
+	content,
+	seo: { ogImage: image, robots },
+	siteName: siteTitle,
+});
+
+const isLoggedIn = !!Astro.locals.user;
+const year = new Date().getFullYear();
+const path = Astro.url.pathname;
+const isCurrent = (url: string) =>
+	url !== "/" && !url.includes("#") && (path === url || path.startsWith(`${url}/`));
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{fullTitle}</title>
+		<EmDashHead page={pageCtx} />
+		<Font cssVariable="--font-body" preload />
+		<Font cssVariable="--font-display" preload />
+		<Font cssVariable="--font-mono" />
+	</head>
+	<body>
+		<EmDashBodyStart page={pageCtx} />
+		<a href="#main" class="skip-link">Skip to content</a>
+
+		<div class="utility">
+			<div class="container utility__inner">
+				{
+					business.phone && (
+						<a href={business.phoneHref} class="utility__phone">
+							<Icon name="ph:phone-call" aria-hidden="true" />
+							<span>
+								{business.emergencyLabel && (
+									<span class="utility__phone-label">{business.emergencyLabel}</span>
+								)}
+								<strong>{business.phone}</strong>
+							</span>
+						</a>
+					)
+				}
+				{
+					business.license && (
+						<p class="utility__item utility__item--license">
+							<Icon name="ph:seal-check" aria-hidden="true" />
+							{business.license}
+						</p>
+					)
+				}
+				{
+					business.hours && (
+						<p class="utility__item">
+							<Icon name="ph:clock" aria-hidden="true" />
+							{business.hours}
+						</p>
+					)
+				}
+			</div>
+		</div>
+
+		<header class="site-header">
+			<div class="container nav">
+				<a href="/" class="brand" aria-label={`${siteTitle} home`}>
+					{
+						siteLogo ? (
+							<img
+								src={siteLogo.url}
+								alt={siteLogo.alt || siteTitle}
+								width={siteLogo.width}
+								height={siteLogo.height}
+								class="brand__img"
+							/>
+						) : (
+							<>
+								<svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+									<path d="M2 22 20 6l18 16" fill="none" stroke="currentColor" stroke-width="4.5" />
+									<path d="M9 22v14h22V22" fill="none" stroke="currentColor" stroke-width="3" opacity=".45" />
+									<path d="M17 36v-8h6v8" fill="currentColor" opacity=".45" />
+								</svg>
+								<span class="brand__text">
+									<span class="brand__main">{wordmarkMain}</span>
+									{wordmarkSub && <span class="brand__sub">{wordmarkSub} Co.</span>}
+								</span>
+							</>
+						)
+					}
+				</a>
+
+				{
+					navLinks.length > 0 && (
+						<nav class="nav__links" aria-label="Primary">
+							{navLinks.map((item) => (
+								<a
+									href={item.url}
+									target={item.target}
+									aria-current={isCurrent(item.url) ? "page" : undefined}
+								>
+									{item.label}
+								</a>
+							))}
+						</nav>
+					)
+				}
+
+				<div class="nav__actions">
+					{isLoggedIn && <a href="/_emdash/admin" class="nav__admin">Admin</a>}
+					{
+						navButton && (
+							<a href={navButton.url} class="btn btn--sm nav__cta">
+								{navButton.label}
+								<Icon name="ph:arrow-right" aria-hidden="true" />
+							</a>
+						)
+					}
+					<button
+						type="button"
+						class="nav__menu-btn"
+						aria-expanded="false"
+						aria-controls="mobile-menu"
+						aria-label="Menu"
+					>
+						<Icon name="ph:list" class="nav__menu-open" aria-hidden="true" />
+						<Icon name="ph:x" class="nav__menu-close" aria-hidden="true" />
+					</button>
+				</div>
+			</div>
+			<nav id="mobile-menu" class="nav__panel" aria-label="Primary" hidden>
+				<div class="container">
+					{navLinks.map((item) => <a href={item.url}>{item.label}</a>)}
+					{isLoggedIn && <a href="/_emdash/admin">Admin</a>}
+				</div>
+			</nav>
+		</header>
+
+		<main id="main" tabindex="-1">
+			<slot />
+		</main>
+
+		<footer class="site-footer on-dark">
+			<div class="container">
+				<div class="footer__grid">
+					<div class="footer__brand">
+						<p class="footer__name display">{siteTitle}</p>
+						{siteTagline && <p class="footer__tagline">{siteTagline}</p>}
+						<ul class="footer__contact" role="list">
+							{
+								business.phone && (
+									<li>
+										<Icon name="ph:phone" aria-hidden="true" />
+										<a href={business.phoneHref}>{business.phone}</a>
+									</li>
+								)
+							}
+							{
+								business.email && (
+									<li>
+										<Icon name="ph:envelope" aria-hidden="true" />
+										<a href={`mailto:${business.email}`}>{business.email}</a>
+									</li>
+								)
+							}
+							{
+								business.address && (
+									<li>
+										<Icon name="ph:map-pin" aria-hidden="true" />
+										<span class="footer__address">{business.address}</span>
+									</li>
+								)
+							}
+						</ul>
+					</div>
+					{
+						footerColumns.map((column) => (
+							<div class="footer__column">
+								{column.heading && <h2 class="label">{column.heading}</h2>}
+								<ul class="footer__links" role="list">
+									{column.items.map((item) => (
+										<li>
+											<a href={item.url} target={item.target}>
+												{item.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+					{
+						business.serviceAreas.length > 0 && (
+							<div class="footer__column">
+								<h2 class="label">Service area</h2>
+								<ul class="footer__links footer__links--plain" role="list">
+									{business.serviceAreas.map((area) => (
+										<li>{area}</li>
+									))}
+								</ul>
+							</div>
+						)
+					}
+				</div>
+				<div class="footer__legal">
+					<p>&copy; {year} {siteTitle}. All rights reserved.</p>
+					{business.license && <p>{business.license}</p>}
+					<p>Powered by <a href="https://emdashcms.com">EmDash</a></p>
+				</div>
+			</div>
+		</footer>
+
+		{
+			business.phone && (
+				<div class="callbar" aria-label="Quick contact">
+					<a href={business.phoneHref} class="callbar__call">
+						<Icon name="ph:phone-call" aria-hidden="true" />
+						Call now
+					</a>
+					{navButton && (
+						<a href={navButton.url} class="callbar__cta">
+							{navButton.label}
+						</a>
+					)}
+				</div>
+			)
+		}
+
+		<EmDashBodyEnd page={pageCtx} />
+
+		<script>
+			const header = document.querySelector<HTMLElement>(".site-header");
+			const button = header?.querySelector<HTMLButtonElement>(".nav__menu-btn");
+			const panel = header?.querySelector<HTMLElement>(".nav__panel");
+
+			if (header && button && panel) {
+				const setOpen = (open: boolean) => {
+					button.setAttribute("aria-expanded", String(open));
+					panel.hidden = !open;
+					header.classList.toggle("is-open", open);
+				};
+				button.addEventListener("click", () => {
+					setOpen(button.getAttribute("aria-expanded") !== "true");
+				});
+				document.addEventListener("keydown", (event) => {
+					if (event.key === "Escape") setOpen(false);
+				});
+				matchMedia("(min-width: 961px)").addEventListener("change", (event) => {
+					if (event.matches) setOpen(false);
+				});
+			}
+
+			// Header gets a hairline once the page scrolls.
+			const onScroll = () => header?.classList.toggle("is-scrolled", scrollY > 8);
+			addEventListener("scroll", onScroll, { passive: true });
+			onScroll();
+		</script>
+
+		<style is:global>
+			/* Utility bar */
+			.utility {
+				background: var(--color-slate-950);
+				color: var(--color-on-dark-muted);
+				font-size: 13.5px;
+			}
+
+			.utility__inner {
+				display: flex;
+				align-items: center;
+				gap: 28px;
+				min-height: 42px;
+			}
+
+			.utility svg {
+				width: 16px;
+				height: 16px;
+				flex: none;
+			}
+
+			.utility__phone {
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
+				margin-inline-end: auto;
+				color: var(--color-on-dark);
+				text-decoration: none;
+			}
+
+			.utility__phone svg {
+				color: var(--color-copper-light);
+			}
+
+			.utility__phone-label {
+				margin-inline-end: 8px;
+				font-family: var(--font-mono);
+				font-size: 11.5px;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				color: var(--color-copper-light);
+			}
+
+			.utility__phone strong {
+				font-weight: 600;
+				letter-spacing: 0.02em;
+			}
+
+			.utility__item {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+			}
+
+			@media (max-width: 860px) {
+				.utility__item {
+					display: none;
+				}
+				.utility__inner {
+					justify-content: center;
+				}
+				.utility__phone {
+					margin-inline-end: 0;
+				}
+			}
+
+			/* Header */
+			.site-header {
+				position: sticky;
+				top: 0;
+				z-index: 50;
+				background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+				backdrop-filter: blur(12px);
+				border-bottom: 1px solid transparent;
+				transition: border-color 200ms var(--ease-out);
+			}
+
+			.site-header.is-scrolled,
+			.site-header.is-open {
+				border-bottom-color: var(--color-border);
+			}
+
+			.nav {
+				display: flex;
+				align-items: center;
+				gap: 32px;
+				min-height: var(--header-height);
+			}
+
+			.brand {
+				display: inline-flex;
+				align-items: center;
+				gap: 12px;
+				color: var(--color-text);
+				text-decoration: none;
+				flex: none;
+			}
+
+			.brand__mark {
+				width: 38px;
+				height: 38px;
+				color: var(--color-copper);
+			}
+
+			.brand__text {
+				display: grid;
+				line-height: 1;
+			}
+
+			.brand__main {
+				font-family: var(--font-display);
+				font-weight: 900;
+				font-size: 25px;
+				text-transform: uppercase;
+				letter-spacing: 0.01em;
+			}
+
+			.brand__sub {
+				margin-top: 3px;
+				font-family: var(--font-mono);
+				font-size: 10.5px;
+				letter-spacing: 0.32em;
+				text-transform: uppercase;
+				color: var(--color-muted);
+			}
+
+			.brand__img {
+				height: 44px;
+				width: auto;
+			}
+
+			.nav__links {
+				display: flex;
+				gap: 30px;
+				margin-inline: auto;
+			}
+
+			.nav__links a {
+				position: relative;
+				padding-block: 6px;
+				font-weight: 500;
+				font-size: 15.5px;
+				color: var(--color-text-secondary);
+				text-decoration: none;
+				transition: color 160ms var(--ease-out);
+			}
+
+			.nav__links a::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				height: 2px;
+				background: var(--color-copper);
+				transform: scaleX(0);
+				transform-origin: left;
+				transition: transform 200ms var(--ease-out);
+			}
+
+			.nav__links a:hover,
+			.nav__links a[aria-current="page"] {
+				color: var(--color-text);
+			}
+
+			.nav__links a:hover::after,
+			.nav__links a[aria-current="page"]::after {
+				transform: scaleX(1);
+			}
+
+			.nav__actions {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+			}
+
+			.nav__admin {
+				font-family: var(--font-mono);
+				font-size: 12px;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				color: var(--color-muted);
+			}
+
+			.nav__menu-btn {
+				display: none;
+				place-items: center;
+				width: 44px;
+				height: 44px;
+				border: 1px solid var(--color-border-strong);
+				background: transparent;
+				color: var(--color-text);
+				cursor: pointer;
+			}
+
+			.nav__menu-btn svg {
+				width: 22px;
+				height: 22px;
+			}
+
+			.nav__menu-close,
+			.is-open .nav__menu-open {
+				display: none;
+			}
+
+			.is-open .nav__menu-close {
+				display: block;
+			}
+
+			.nav__panel .container {
+				display: grid;
+				padding-block: 8px 24px;
+			}
+
+			.nav__panel a {
+				padding-block: 14px;
+				border-bottom: 1px solid var(--color-border);
+				font-family: var(--font-display);
+				font-weight: 800;
+				font-size: 28px;
+				text-transform: uppercase;
+				text-decoration: none;
+			}
+
+			@media (max-width: 960px) {
+				.nav__links {
+					display: none;
+				}
+				.nav__actions {
+					margin-inline-start: auto;
+				}
+				.nav__menu-btn {
+					display: grid;
+				}
+			}
+
+			@media (max-width: 560px) {
+				.nav__cta {
+					display: none;
+				}
+				.brand__main {
+					font-size: 22px;
+				}
+			}
+
+			/* Footer */
+			.site-footer {
+				background: var(--seams), var(--color-slate-950);
+				color: var(--color-on-dark);
+				padding-block: clamp(64px, 8vw, 104px) 32px;
+			}
+
+			.footer__grid {
+				display: grid;
+				grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+				gap: 48px 40px;
+			}
+
+			.footer__name {
+				font-size: clamp(36px, 4vw, 52px);
+			}
+
+			.footer__tagline {
+				max-width: 34ch;
+				margin-top: 14px;
+				color: var(--color-on-dark-muted);
+			}
+
+			.footer__contact {
+				display: grid;
+				gap: 12px;
+				margin-top: 28px;
+			}
+
+			.footer__contact li {
+				display: grid;
+				grid-template-columns: 20px minmax(0, 1fr);
+				gap: 12px;
+				align-items: start;
+			}
+
+			.footer__contact svg {
+				width: 18px;
+				height: 18px;
+				margin-top: 4px;
+				color: var(--color-copper-light);
+			}
+
+			.footer__contact a {
+				text-decoration: none;
+			}
+
+			.footer__contact a:hover {
+				text-decoration: underline;
+			}
+
+			.footer__address {
+				white-space: pre-line;
+				color: var(--color-on-dark-muted);
+			}
+
+			.footer__column .label {
+				margin-bottom: 18px;
+			}
+
+			.footer__links {
+				display: grid;
+				gap: 10px;
+			}
+
+			.footer__links a {
+				color: var(--color-on-dark-muted);
+				text-decoration: none;
+				transition: color 160ms var(--ease-out);
+			}
+
+			.footer__links a:hover {
+				color: var(--color-on-dark);
+			}
+
+			.footer__links--plain li {
+				color: var(--color-on-dark-muted);
+			}
+
+			.footer__legal {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				gap: 12px 32px;
+				margin-top: clamp(48px, 6vw, 80px);
+				padding-top: 24px;
+				border-top: 1px solid var(--color-border-dark);
+				font-size: 13.5px;
+				color: var(--color-on-dark-muted);
+			}
+
+			.footer__legal a {
+				color: var(--color-on-dark);
+			}
+
+			@media (max-width: 960px) {
+				.footer__grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+				.footer__brand {
+					grid-column: 1 / -1;
+				}
+			}
+
+			/* Mobile call bar */
+			.callbar {
+				display: none;
+			}
+
+			@media (max-width: 720px) {
+				body {
+					padding-bottom: 64px;
+				}
+				.callbar {
+					position: fixed;
+					inset: auto 0 0;
+					z-index: 60;
+					display: grid;
+					grid-template-columns: 1fr 1fr;
+					height: 64px;
+					box-shadow: 0 -8px 24px -12px rgb(0 0 0 / 0.4);
+				}
+				.callbar a {
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					gap: 8px;
+					font-weight: 600;
+					text-decoration: none;
+				}
+				.callbar svg {
+					width: 20px;
+					height: 20px;
+				}
+				.callbar__call {
+					background: var(--color-slate-950);
+					color: var(--color-on-dark);
+				}
+				.callbar__cta {
+					background: var(--color-copper);
+					color: var(--color-on-brand);
+				}
+			}
+		</style>
+	</body>
+</html>

@@ -1,0 +1,102 @@
+---
+import { Icon } from "astro-iconset/components";
+import { sanitizeHref } from "emdash";
+import { Image, type BlockComponentProps } from "emdash/ui";
+import type { PageContentBlock } from "../../../emdash-env";
+import { toLines, toParagraphs } from "../../utils/text";
+
+type SplitBlock = Extract<PageContentBlock, { _type: "roof_split" }>;
+type Props = BlockComponentProps<SplitBlock>;
+
+const { value } = Astro.props;
+const { anchor_id, eyebrow, headline, image, image_note, image_first } = value;
+const paragraphs = toParagraphs(value.body);
+const points = toLines(value.points);
+const ctaUrl = value.cta_url ? sanitizeHref(value.cta_url) : undefined;
+---
+
+<section id={anchor_id || undefined} class="section">
+	<div class:list={["container split", { "split--image-first": image_first, "split--no-image": !image }]}>
+		<div class="split__copy">
+			{eyebrow && <p class="label">{eyebrow}</p>}
+			<h2 class="display h2">{headline}</h2>
+			{paragraphs.map((paragraph) => <p class="lead">{paragraph}</p>)}
+			{
+				points.length > 0 && (
+					<ul class="checklist" role="list">
+						{points.map((point) => (
+							<li>
+								<Icon name="ph:check-bold" aria-hidden="true" />
+								<span>{point}</span>
+							</li>
+						))}
+					</ul>
+				)
+			}
+			{
+				ctaUrl && value.cta_label && (
+					<a href={ctaUrl} class="text-link">
+						{value.cta_label}
+						<Icon name="ph:arrow-up-right" aria-hidden="true" />
+					</a>
+				)
+			}
+		</div>
+		{
+			image && (
+				<figure class="photo split__photo">
+					<Image image={image} sizes="(max-width: 860px) 100vw, 560px" />
+					{image_note && <figcaption class="photo__note">{image_note}</figcaption>}
+				</figure>
+			)
+		}
+	</div>
+</section>
+
+<style>
+	.split {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+		gap: clamp(40px, 7vw, 112px);
+		align-items: center;
+	}
+
+	.split--no-image {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.split--image-first .split__photo {
+		order: -1;
+	}
+
+	.split__copy {
+		display: grid;
+		gap: 22px;
+		justify-items: start;
+	}
+
+	.split__copy .checklist {
+		margin-block: 6px;
+	}
+
+	.split__photo {
+		aspect-ratio: 4 / 5;
+		box-shadow: 18px 18px 0 var(--color-copper-pale);
+	}
+
+	.split--image-first .split__photo {
+		box-shadow: -18px 18px 0 var(--color-copper-pale);
+	}
+
+	@media (max-width: 860px) {
+		.split {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.split__photo,
+		.split--image-first .split__photo {
+			order: -1;
+			aspect-ratio: 4 / 3;
+			box-shadow: none;
+		}
+	}
+</style>

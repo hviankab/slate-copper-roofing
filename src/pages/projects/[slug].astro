@@ -1,0 +1,300 @@
+---
+import { Icon } from "astro-iconset/components";
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import CTA from "../../components/blocks/CTA.astro";
+import { formatMonthYear, getProjects } from "../../utils/projects";
+import { toLines } from "../../utils/text";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: project, error, cacheHint } = await getEmDashEntry("projects", slug);
+if (error) throw error;
+if (!project) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const data = project.data;
+const scope = toLines(data.scope);
+const gallery = (data.gallery ?? []).map((item) => item.image).filter(Boolean);
+const facts = [
+	["Service", data.service],
+	["Location", data.location],
+	["Completed", formatMonthYear(data.completed_on)],
+	["Material", data.material],
+	["Time on site", data.duration],
+].filter((fact): fact is [string, string] => Boolean(fact[1]));
+
+const { entries: others } = await getProjects({ limit: 4 });
+const related = others.filter((other) => other.id !== project.id).slice(0, 3);
+
+const seo = getSeoMeta(project, {
+	siteUrl: Astro.url.origin,
+	path: `/projects/${project.id}`,
+	defaultDescription: data.summary ?? undefined,
+});
+---
+
+<Base
+	title={seo.title}
+	pageTitle={data.title}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "projects", id: data.id, slug: project.id }}
+>
+	<article>
+		<header class="project-hero">
+			<div class="container project-hero__inner">
+				<a href="/projects" class="project-hero__back">
+					<Icon name="ph:arrow-right" aria-hidden="true" />
+					All projects
+				</a>
+				{data.service && <p class="label">{data.service}</p>}
+				<h1 class="display project-hero__title" {...project.edit.title}>{data.title}</h1>
+				{
+					data.summary && (
+						<p class="lead project-hero__lead" {...project.edit.summary}>
+							{data.summary}
+						</p>
+					)
+				}
+			</div>
+		</header>
+
+		{
+			data.featured_image && (
+				<div class="container project-photo-wrap">
+					<figure class="photo project-photo" {...project.edit.featured_image}>
+						<Image image={data.featured_image} priority sizes="(max-width: 1300px) 100vw, 1240px" />
+					</figure>
+				</div>
+			)
+		}
+
+		<div class="container project-body section">
+			<aside class="project-facts">
+				<dl>
+					{
+						facts.map(([label, value]) => (
+							<div>
+								<dt>{label}</dt>
+								<dd>{value}</dd>
+							</div>
+						))
+					}
+				</dl>
+				<a href="/contact" class="btn project-facts__cta">
+					Get a quote like this
+					<Icon name="ph:arrow-right" aria-hidden="true" />
+				</a>
+			</aside>
+			<div class="project-main">
+				{
+					scope.length > 0 && (
+						<section class="project-scope">
+							<h2 class="h3">Scope of work</h2>
+							<ul class="checklist" role="list">
+								{scope.map((item) => (
+									<li>
+										<Icon name="ph:check-bold" aria-hidden="true" />
+										<span>{item}</span>
+									</li>
+								))}
+							</ul>
+						</section>
+					)
+				}
+				{
+					data.content && data.content.length > 0 && (
+						<div class="prose" {...project.edit.content}>
+							<PortableText value={data.content} />
+						</div>
+					)
+				}
+				{
+					gallery.length > 0 && (
+						<ul class="project-gallery" role="list">
+							{gallery.map((image) => (
+								<li class="photo">
+									<Image image={image} sizes="(max-width: 700px) 100vw, 400px" />
+								</li>
+							))}
+						</ul>
+					)
+				}
+			</div>
+		</div>
+	</article>
+
+	{
+		related.length > 0 && (
+			<section class="section section--sunken">
+				<div class="container">
+					<header class="section-head">
+						<div class="section-head__title">
+							<p class="label">More work</p>
+							<h2 class="display h2">Other recent roofs</h2>
+						</div>
+					</header>
+					<ul class="projects-grid" role="list">
+						{related.map((other) => (
+							<li>
+								<ProjectCard project={other} />
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+		)
+	}
+
+	<CTA
+		index={0}
+		blockKey="project-cta"
+		value={{
+			_type: "roof_cta",
+			_version: 1,
+			_key: "project-cta",
+			headline: "Need something like this?",
+			body: "We'll inspect your roof for free and send a photo report within 48 hours.",
+			primary_cta_label: "Book a free inspection",
+			primary_cta_url: "/contact",
+			show_phone: true,
+		}}
+	/>
+</Base>
+
+<style>
+	.project-hero {
+		padding-block: clamp(56px, 7vw, 96px) clamp(120px, 14vw, 200px);
+		background: var(--seams), var(--color-slate-900);
+		color: var(--color-on-dark);
+	}
+
+	.project-hero__inner {
+		display: grid;
+		gap: 20px;
+		justify-items: start;
+	}
+
+	.project-hero .label {
+		color: var(--color-copper-light);
+	}
+
+	.project-hero__back {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 12px;
+		font-size: 14px;
+		color: var(--color-on-dark-muted);
+		text-decoration: none;
+	}
+
+	.project-hero__back :global(svg) {
+		width: 16px;
+		height: 16px;
+		transform: rotate(180deg);
+	}
+
+	.project-hero__back:hover {
+		color: var(--color-on-dark);
+	}
+
+	.project-hero__title {
+		font-size: clamp(48px, 7vw, 104px);
+		max-width: 15ch;
+	}
+
+	.project-hero__lead {
+		max-width: 60ch;
+		color: var(--color-on-dark-muted);
+	}
+
+	.project-photo-wrap {
+		margin-top: clamp(-180px, -12vw, -96px);
+	}
+
+	.project-photo {
+		aspect-ratio: 16 / 9;
+		box-shadow: var(--shadow-card);
+	}
+
+	.project-body {
+		display: grid;
+		grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+		gap: clamp(40px, 6vw, 96px);
+		align-items: start;
+	}
+
+	.project-facts {
+		position: sticky;
+		top: calc(var(--header-height) + 32px);
+		display: grid;
+		gap: 24px;
+	}
+
+	.project-facts dl {
+		border-top: 2px solid var(--color-text);
+	}
+
+	.project-facts dl > div {
+		display: grid;
+		gap: 4px;
+		padding: 16px 0;
+		border-bottom: 1px solid var(--color-border-strong);
+	}
+
+	.project-facts dt {
+		font-family: var(--font-mono);
+		font-size: 12px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.project-facts dd {
+		font-weight: 600;
+		font-size: 17px;
+	}
+
+	.project-facts__cta {
+		width: 100%;
+	}
+
+	.project-main {
+		display: grid;
+		gap: 48px;
+	}
+
+	.project-scope {
+		display: grid;
+		gap: 20px;
+		padding: 32px;
+		background: var(--color-surface);
+		box-shadow: var(--shadow-card);
+	}
+
+	.project-gallery {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.project-gallery .photo {
+		aspect-ratio: 4 / 3;
+	}
+
+	@media (max-width: 900px) {
+		.project-body {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.project-facts {
+			position: static;
+		}
+	}
+</style>

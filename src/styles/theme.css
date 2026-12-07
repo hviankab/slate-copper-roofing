@@ -1,0 +1,16 @@
+/*
+  theme.css -- per-client overrides. Every token lives in tokens.css;
+  set any of them here to rebrand a copy of this template.
+
+  Example (a green-and-cream variant):
+
+  :root {
+    --color-copper: #2f6b3f;
+    --color-copper-deep: #1f4d2c;
+    --color-copper-light: #7fb08a;
+    --color-copper-pale: #dcebdc;
+  }
+*/
+
+:root {
+}
